@@ -309,6 +309,17 @@ def synth_whoosh(dur=0.6, volume=1.0, seed=5):
     return (lp * env * 0.35 * volume).astype(np.float32)
 
 
+def synth_drone(dur=4.0, volume=1.0, seed=6):
+    """Low dark rumble for silences (cold opens)."""
+    rng = np.random.default_rng(seed)
+    n = int(dur * SR)
+    tt = np.arange(n) / SR
+    tone = np.sin(2 * np.pi * 41 * tt) + 0.6 * np.sin(2 * np.pi * 61.5 * tt + 1.3) + 0.3 * np.sin(2 * np.pi * 82 * tt)
+    noise = np.convolve(rng.normal(0, 1, n), np.ones(200) / 200, mode="same") * 6
+    env = np.minimum(1, tt / 0.8) * np.minimum(1, (dur - tt) / 0.3)
+    return ((tone * 0.5 + noise) * env * 0.05 * volume).astype(np.float32)
+
+
 def add_at(mix, sig, t):
     i0 = int(t * SR)
     if i0 >= len(mix):
@@ -477,7 +488,7 @@ def plan(recipe, info):
     return shots, drop_out, total, grid
 
 
-def render(recipe_path, preview=False):
+def render(recipe_path, preview=False, audio_only=False):
     with open(recipe_path) as fh:
         recipe = json.load(fh)
     base = os.path.dirname(os.path.abspath(recipe_path))
@@ -537,17 +548,20 @@ def render(recipe_path, preview=False):
     for v in voices:  # voice lines laid over any shot: {clip, start, dur, at, volume}
         seg = load_audio(P(v["clip"]), v["start"], v["dur"])
         seg *= recipe.get("voice_level", 0.22) * v.get("volume", 1.0) / active_rms(seg)
-        f = int(0.03 * SR)
-        seg[:f] *= np.linspace(0, 1, f)[:, None]
-        seg[-f:] *= np.linspace(1, 0, f)[:, None]
+        fi = min(len(seg) // 3, int(v.get("fade_in", 0.06) * SR))
+        fo = min(len(seg) // 3, int(v.get("fade_out", 0.15) * SR))
+        if fi:
+            seg[:fi] *= (np.sin(np.linspace(0, np.pi / 2, fi)) ** 2)[:, None]
+        if fo:
+            seg[-fo:] *= (np.cos(np.linspace(0, np.pi / 2, fo)) ** 2)[:, None]
         add_at(voice_bus, seg, v["at"])
     depth = recipe.get("duck_under_voice", 0.0)  # 0..1, music dips while someone speaks
     if depth > 0 and voices:
         m = np.abs(voice_bus).mean(axis=1)
-        win = int(0.25 * SR)
+        win = int(recipe.get("duck_window", 0.45) * SR)
         e = np.convolve(m, np.ones(win) / win, mode="same")
         e = np.clip(e / (e.max() * 0.25 + 1e-9), 0, 1)
-        win2 = int(0.15 * SR)  # smooth the gain so it breathes, not pumps
+        win2 = int(recipe.get("duck_smooth", 0.35) * SR)  # smooth the gain so it breathes, not pumps
         e = np.convolve(e, np.ones(win2) / win2, mode="same")
         music_bus *= (1 - depth * e)[:, None]
     mix = music_bus + voice_bus
@@ -568,7 +582,9 @@ def render(recipe_path, preview=False):
         add_at(mix, synth_riser(d, recipe.get("riser_volume", 1.0)), drop_out - d)
     for fx in recipe.get("sfx", []):  # {type: boom|riser|whoosh, t, volume, dur}
         kind = fx["type"]
-        if kind == "boom":
+        if kind == "drone":
+            sig = synth_drone(fx.get("dur", 4.0), fx.get("volume", 1.0))
+        elif kind == "boom":
             sig = synth_boom(fx.get("volume", 0.5), seed=int(fx["t"] * 10))
         elif kind == "riser":
             sig = synth_riser(fx.get("dur", 1.2), fx.get("volume", 1.0))
@@ -583,6 +599,12 @@ def render(recipe_path, preview=False):
     mix *= 0.89 / (np.abs(mix).max() + 1e-9)
     wav = out.replace(".mp4", "_audio.f32")
     mix.astype(np.float32).tofile(wav)
+    if audio_only:  # just the mix, to listen to or measure
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", wav,
+                        out.replace(".mp4", "_mix.wav")], check=True)
+        os.remove(wav)
+        print("audio:", out.replace(".mp4", "_mix.wav"))
+        return
 
     # ---------------- video
     enc = subprocess.Popen(
@@ -717,6 +739,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("recipe", nargs="?")
     ap.add_argument("--preview", action="store_true", help="half resolution, faster")
+    ap.add_argument("--audio-only", action="store_true", help="write only the audio mix (OUT_mix.wav)")
     ap.add_argument("--beats", metavar="AUDIO", help="print tempo, drop and beat times of a track")
     a = ap.parse_args()
     if a.beats:
@@ -726,7 +749,7 @@ def main():
         return
     if not a.recipe:
         ap.error("recipe required")
-    render(a.recipe, a.preview)
+    render(a.recipe, a.preview, a.audio_only)
 
 
 if __name__ == "__main__":

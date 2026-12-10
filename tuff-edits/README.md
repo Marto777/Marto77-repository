@@ -53,7 +53,7 @@ A small engine for vertical (1080x1920) "aura" / hype edits of Minecraft SMP foo
 
 | Key | What it sets |
 |---|---|
-| `voice` | `[{clip, start, dur, at, volume}]` |
+| `voice` | `[{clip, start, dur, at, volume, fade_in, fade_out}]` (fades default to 0.06 s and 0.15 s) |
 | `captions` | `[{text, t, dur, color, size, y}]` |
 | `title` | `{text, sub, dur, size}` |
 | `flash_on_shots` | indices into the full shot list, intro shots included |
@@ -74,10 +74,10 @@ It runs in four parts:
 | Key | What it does |
 |---|---|
 | `beds` | `[{file, at, offset, dur, level, fade_in, fade_out}]` adds extra music under the story. |
-| `duck_under_voice` | From 0 to 1. The music dips while someone speaks. |
+| `duck_under_voice` | From 0 to 1. The music dips while someone speaks. `duck_window` and `duck_smooth` (seconds) set how slowly it dips and comes back. |
 | `music_curve` | `[[t, gain], ...]` sets the volume of the main track before the drop, e.g. for the build-up and the silence before the drop. |
 | `music_offset` < 0 | The main track starts that many seconds into the edit. |
-| `sfx` | `[{type: boom, riser or whoosh, t, volume, dur}]` adds synthesized effects. |
+| `sfx` | `[{type: boom, riser, whoosh or drone, t, volume, dur}]` adds synthesized effects. A drone is a low rumble for silences. |
 | `flashes` | `[t, ...]` adds white flashes at output times. |
 | `cards` | `[{text, sub, t, dur, y, size}]` adds title cards at any time. |
 | `bg` | Per shot or global. Set to `"black"` for a cinema letterbox instead of the blurred fill. |
@@ -85,6 +85,16 @@ It runs in four parts:
 | `black: true` | Per shot: an empty black frame, e.g. for a cold open. |
 | `tilt` | Per shot: the amount of rotation on the cut. |
 | `style: "sub"` | Per caption, or `caption_style` globally: calm subtitles with no pop. Their size is set by `sub_size`. |
+
+### Clean voice lines
+
+Voice lines taken straight from a video carry its background music, so the music jumps every time a line starts or ends. Use the speech alone instead:
+
+1. `tools/vocals.sh NAME...` separates the speech of `work/clips/NAME.mp4` from its music with Demucs and writes `work/vocals/NAME.wav`. It needs `pip install demucs soundfile` and network access to `dl.fbaipublicfiles.com` for the model.
+2. In `03_build.py`, `line()` takes the voice from that file and moves each cut into the silence around the words (`snap()`), so no word is clipped. It also adds short fades.
+3. Take a long narration as one continuous clip, so that no line ends on the edge of a clip.
+
+`python3 tuff_edit.py RECIPE --audio-only` writes only the mix (`OUT_mix.wav`), which is useful for checking the sound in seconds.
 
 `tools/words2captions.py` turns word timings from a transcript (vidIQ `transcribe_media`) into caption chunks. The word timings live in `recipes/words/`.
 

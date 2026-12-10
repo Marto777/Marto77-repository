@@ -13,9 +13,12 @@ import os
 import subprocess
 import sys
 
+import numpy as np
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 W2C = os.path.join(HERE, "..", "tools", "words2captions.py")
 C = "../work/clips/"
+V = "../work/vocals/"   # voice stems (tools/vocals.sh): speech without the video's music
 RED = [255, 80, 80]
 PURPLE = [200, 130, 255]
 
@@ -39,9 +42,88 @@ def caps(words, t_from, t_to, at, style="sub", y=None, color=None, size=None, em
 voice, captions = [], []
 
 
+_env = {}
+
+
+def envelope(name, hop=0.01):
+    """Speech loudness (dB) of a voice stem, one value per `hop` seconds."""
+    if name not in _env:
+        raw = subprocess.check_output(["ffmpeg", "-v", "error", "-i", os.path.join(HERE, V, name + ".wav"),
+                                       "-ac", "1", "-ar", "16000", "-f", "f32le", "-"])
+        x = np.frombuffer(raw, np.float32)
+        n = int(16000 * hop)
+        frames = x[:len(x) // n * n].reshape(-1, n)
+        db = 20 * np.log10(np.sqrt((frames ** 2).mean(axis=1)) + 1e-9)
+        _env[name] = db - np.percentile(db, 97)
+    return _env[name]
+
+
+def snap(name, a, b, lead=0.10, tail=0.18, hop=0.01):
+    """Move the cut points of line [a, b] into the silence around its words, so
+    no word is clipped: start `lead` s before the first sound, end `tail` s
+    after the last, never reaching into the neighbouring words. Where words run
+    together, cut at the quietest point instead."""
+    db = envelope(name, hop)
+    thr = float(np.clip(np.percentile(db, 5) + 9, -34, -22))   # just above this stem's floor
+    on = db > thr
+    gap = 6                                         # ignore dips < 60 ms inside words
+    idx = np.flatnonzero(on)
+    if len(idx):
+        holes = np.flatnonzero(np.diff(idx) <= gap)
+        for h in holes:
+            on[idx[h]:idx[h + 1]] = True
+    n = len(db)
+    i, j = int(round(a / hop)), min(n - 1, int(round(b / hop)))
+    # start
+    if on[i]:
+        lo = i
+        while lo > 0 and on[lo - 1] and i - lo < 15:
+            lo -= 1
+        if lo > 0 and on[lo - 1]:                   # joined to the word before
+            w0 = max(0, i - 15)
+            start = (w0 + int(np.argmin(db[w0:i + 3]))) * hop
+        else:
+            start = max(0.0, lo * hop - lead)
+    else:
+        lo = i
+        while lo < j and not on[lo]:
+            lo += 1
+        prev = i
+        while prev > 0 and not on[prev]:
+            prev -= 1
+        start = max(lo * hop - lead, (prev + 1) * hop + 0.03 if on[prev] else 0.0)
+    # end
+    if on[j]:
+        hi = j
+        while hi < n - 1 and on[hi + 1] and hi - j < 50:
+            hi += 1
+        if hi < n - 1 and on[hi + 1]:               # joined to the word after
+            w1 = min(n, j + 51)
+            end = (j - 5 + int(np.argmin(db[j - 5:w1]))) * hop
+        else:
+            nxt = hi + 1
+            while nxt < n - 1 and not on[nxt]:
+                nxt += 1
+            end = min((hi + 1) * hop + tail, nxt * hop - 0.03 if on[nxt] else 1e9)
+    else:
+        hi = j
+        while hi > 0 and not on[hi]:
+            hi -= 1
+        nxt = j
+        while nxt < n - 1 and not on[nxt]:
+            nxt += 1
+        end = min((hi + 1) * hop + tail, nxt * hop - 0.03 if on[nxt] else 1e9)
+    return round(start, 3), round(min(end, n * hop), 3)
+
+
 def line(clip, words, a, b, at, **kw):
-    """Voice line [a, b] of a clip placed at output time `at`, with subtitles."""
-    voice.append({"clip": C + clip, "start": a, "dur": round(b - a, 3), "at": at})
+    """Voice line [a, b] of a clip placed at output time `at`, with subtitles.
+    The voice is the stem without the video's music, cut in the silences."""
+    name = clip.replace(".mp4", "")
+    s, e = snap(name, a, b)
+    s = max(s, a - at)                              # nothing before 0:00
+    voice.append({"clip": V + name + ".wav", "start": s, "dur": round(e - s, 3),
+                  "at": round(at - (a - s), 3), "fade_in": 0.05, "fade_out": 0.12})
     captions.extend(caps(words, a, b, at + 0.0, **kw))
 
 
@@ -50,13 +132,13 @@ def line(clip, words, a, b, at, **kw):
 line("f_11560.mp4", "f_11560.txt", 28.00, 29.30, 0.30, size=72)                     # Are you betraying us?
 line("f_11560.mp4", "f_11560.txt", 31.55, 33.95, 1.95, color=RED, size=84)          # I mean... yeah?
 # act 1 narration
-line("f_000.mp4", "f_000.txt", 0.00, 7.45, 6.60, emph=["invisible=" + ",".join(map(str, PURPLE))])
-line("f_000.mp4", "f_000.txt", 8.00, 14.55, 14.50, emph=["pearl=120,255,200"])
-line("f_000.mp4", "f_000.txt", 14.68, 15.96, 21.45)                                  # The Mafia only had
-line("f_015.mp4", "f_015.txt", 0.94, 9.35, 22.75,
+# one continuous take of the narration (source 0-53 s), so no line ends on a clip edge
+line("n_000.mp4", "n_000.txt", 0.00, 7.50, 6.60, emph=["invisible=" + ",".join(map(str, PURPLE))])
+line("n_000.mp4", "n_000.txt", 8.00, 14.50, 14.50, emph=["enderpearl=120,255,200"])
+line("n_000.mp4", "n_000.txt", 14.70, 24.05, 21.45,                                   # The Mafia only had one rule...
      emph=["invisible=" + ",".join(map(str, PURPLE)), "forever=255,70,70", "void=170,120,255"])
-line("f_015.mp4", "f_015.txt", 21.55, 28.22, 32.00, emph=["tomb=255,200,90"])
-line("f_015.mp4", "f_015.txt", 28.25, 36.99, 39.30, emph=["destroy=255,70,70", "conquerors=255,200,90"])
+line("n_000.mp4", "n_000.txt", 36.55, 43.15, 32.00, emph=["tomb=255,200,90"])
+line("n_000.mp4", "n_000.txt", 43.24, 51.90, 39.30, emph=["destroy=255,70,70", "conquerors=255,200,90"])
 # act 2
 line("f_050.mp4", "f_050.txt", 1.95, 6.30, 48.90, emph=["tomb=255,200,90"])
 line("f_11560.mp4", "f_11560.txt", 14.48, 15.95, 53.75, color=RED, size=72)          # You think I'm here to save you?
@@ -139,15 +221,19 @@ recipe = {
     "drop": 13.52,
     "music_offset": round(13.52 - DROP, 3),          # the phonk starts inside act 2
     "music_level": 0.30,
-    "music_curve": [[0, 0.0], [52.30, 0.0], [52.6, 0.35], [62.0, 0.55], [64.9, 0.6], [65.2, 0.0], [DROP, 0.0]],
-    "beds": [{"file": "../work/music/requiem.mp3", "at": 4.55, "offset": 0.0, "dur": 44.35,
-              "level": 0.10, "fade_in": 0.2, "fade_out": 1.5}],
-    "duck_under_voice": 0.55,
+    # the phonk's quiet intro takes over from the requiem and builds until the silence before the drop
+    "music_curve": [[0, 0.0], [52.20, 0.0], [52.8, 1.0], [62.0, 1.4], [64.9, 1.6], [65.2, 0.0], [DROP, 0.0]],
+    "beds": [{"file": "../work/music/requiem.mp3", "at": 4.55, "offset": 0.0, "dur": 48.0,
+              "level": 0.10, "fade_in": 0.2, "fade_out": 0.8}],   # runs until the phonk takes over
+    "duck_under_voice": 0.45,
+    "duck_window": 0.5,
+    "duck_smooth": 0.35,
     "voice": voice,
     "voice_level": 0.22,
     "riser_dur": 0.65,
     "boom_volume": 0.6,
-    "sfx": [{"type": "riser", "t": 4.55, "dur": 0.7, "volume": 0.8},
+    "sfx": [{"type": "drone", "t": 0.0, "dur": 4.75, "volume": 1.0},       # dark rumble under the cold open
+            {"type": "riser", "t": 4.55, "dur": 0.7, "volume": 0.8},
             {"type": "boom", "t": 4.55, "volume": 0.55},
             {"type": "whoosh", "t": 48.4, "volume": 0.6}],
     "flashes": [4.55],
