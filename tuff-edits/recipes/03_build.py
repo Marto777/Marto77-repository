@@ -44,7 +44,7 @@ def caps(words, t_from, t_to, at, style="sub", y=None, color=None, size=None, em
 sys.path.insert(0, os.path.join(HERE, "..", "tools"))
 from words2captions import TOK, parse  # noqa: E402
 
-_env, _words = {}, {}
+_env, _words, _gate = {}, {}, {}
 
 
 def envelope(name, hop=0.01):
@@ -56,9 +56,11 @@ def envelope(name, hop=0.01):
         n = int(16000 * hop)
         frames = x[:len(x) // n * n].reshape(-1, n)
         db = 20 * np.log10(np.sqrt((frames ** 2).mean(axis=1)) + 1e-9)
-        db -= np.percentile(db, 97)
+        p97 = float(np.percentile(db, 97))
+        db -= p97
         thr = float(np.clip(np.percentile(db, 5) + 9, -34, -22))   # just above this stem's noise floor
         _env[name] = (db, db > thr)
+        _gate[name] = round(p97 + thr - 3, 1)   # dBFS: below this it is leftover noise, not speech
     return _env[name]
 
 
@@ -148,7 +150,8 @@ def line(clip, words_file, a, b, at=None, gap=None, **kw):
     voice.append({"clip": V + name + ".wav", "start": start, "dur": round(end - start, 3),
                   "at": round(start + shift, 3),
                   "fade_in": round(min(0.05, max(0.005, onset - start)), 3),
-                  "fade_out": round(min(0.15, max(0.01, end - offset)), 3)})
+                  "fade_out": round(min(0.15, max(0.01, end - offset)), 3),
+                  "gate": _gate[name]})
     # subtitles: the transcript can be ~0.4 s off, so each one waits for the
     # speech to actually start, and the last one leaves soon after the sentence
     db, on = envelope(name)
@@ -280,8 +283,7 @@ recipe = {
     "voice_level": 0.22,
     "riser_dur": 0.65,
     "boom_volume": 0.6,
-    "sfx": [{"type": "drone", "t": 0.0, "dur": 4.75, "volume": 1.0},       # dark rumble under the cold open
-            {"type": "riser", "t": 4.55, "dur": 0.7, "volume": 0.8},
+    "sfx": [{"type": "riser", "t": 4.55, "dur": 0.7, "volume": 0.8},
             {"type": "boom", "t": 4.55, "volume": 0.55},
             {"type": "whoosh", "t": 48.4, "volume": 0.6}],
     "flashes": [4.55],

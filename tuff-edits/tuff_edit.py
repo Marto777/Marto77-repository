@@ -320,6 +320,27 @@ def synth_drone(dur=4.0, volume=1.0, seed=6):
     return ((tone * 0.5 + noise) * env * 0.05 * volume).astype(np.float32)
 
 
+def gate(seg, thr_db, depth_db=24.0):
+    """Silence the leftovers between words (game noise, wind): below thr_db
+    (dBFS, 10 ms windows) the sound drops by depth_db. Opens 30 ms early and
+    closes 120 ms late, so no word loses its start or its tail."""
+    step = SR // 100
+    n = len(seg) // step
+    if n < 3:
+        return seg
+    e = np.sqrt((seg[:n * step] ** 2).reshape(n, step * seg.shape[1]).mean(axis=1))
+    loud = 20 * np.log10(e + 1e-9) > thr_db
+    o = loud.copy()
+    for k in range(1, 4):
+        o[:-k] |= loud[k:]
+    for k in range(1, 13):
+        o[k:] |= loud[:-k]
+    g = np.where(o, 1.0, 10 ** (-depth_db / 20))
+    g = np.convolve(np.pad(g, 2, mode="edge"), np.ones(5) / 5, mode="valid")
+    gs = np.interp(np.arange(len(seg)), np.arange(n) * step + step / 2, g)
+    return (seg * gs[:, None]).astype(np.float32)
+
+
 def add_at(mix, sig, t):
     i0 = int(t * SR)
     if i0 >= len(mix):
@@ -546,6 +567,7 @@ def render(recipe_path, preview=False, audio_only=False):
     voice_bus = np.zeros_like(music_bus)
     voices = recipe.get("voice", [])
     segs = [load_audio(P(v["clip"]), v["start"], v["dur"]) for v in voices]
+    segs = [gate(sg, v["gate"], v.get("gate_depth", 24.0)) if "gate" in v else sg for v, sg in zip(voices, segs)]
     ref = {}
     if recipe.get("voice_norm") == "clip":  # one gain per source: a speaker keeps their own dynamics
         for v, seg in zip(voices, segs):

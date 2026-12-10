@@ -57,7 +57,8 @@
    "dur": 1.44,
    "at": 0.28,
    "fade_in": 0.05,
-   "fade_out": 0.15
+   "fade_out": 0.15,
+   "gate": -32.2
   },
   {
    "clip": "../work/vocals/f_11560.wav",
@@ -65,7 +66,8 @@
    "dur": 2.5,
    "at": 1.92,
    "fade_in": 0.05,
-   "fade_out": 0.15
+   "fade_out": 0.15,
+   "gate": -32.2
   },
   {
    "clip": "../work/vocals/n_000.wav",
@@ -73,7 +75,8 @@
    "dur": 8.0,
    "at": 6.54,
    "fade_in": 0.05,
-   "fade_out": 0.12
+   "fade_out": 0.12,
+   "gate": -42.5
   },
   {
    "clip": "../work/vocals/n_000.wav",
@@ -81,7 +84,8 @@
    "dur": 6.79,
    "at": 14.89,
    "fade_in": 0.05,
-   "fade_out": 0.03
+   "fade_out": 0.03,
+   "gate": -42.5
   },
   {
    "clip": "../work/vocals/n_000.wav",
@@ -89,7 +93,8 @@
    "dur": 3.3,
    "at": 22.17,
    "fade_in": 0.03,
-   "fade_out": 0.15
+   "fade_out": 0.15,
+   "gate": -42.5
   },
   {
    "clip": "../work/vocals/n_000.wav",
@@ -97,7 +102,8 @@
    "dur": 6.51,
    "at": 25.69,
    "fade_in": 0.05,
-   "fade_out": 0.14
+   "fade_out": 0.14,
+   "gate": -42.5
   },
   {
    "clip": "../work/vocals/n_000.wav",
@@ -105,7 +111,8 @@
    "dur": 6.73,
    "at": 32.53,
    "fade_in": 0.05,
-   "fade_out": 0.12
+   "fade_out": 0.12,
+   "gate": -42.5
   },
   {
    "clip": "../work/vocals/n_000.wav",
@@ -113,7 +120,8 @@
    "dur": 4.31,
    "at": 39.61,
    "fade_in": 0.05,
-   "fade_out": 0.15
+   "fade_out": 0.15,
+   "gate": -42.5
   },
   {
    "clip": "../work/vocals/n_000.wav",
@@ -121,7 +129,8 @@
    "dur": 4.23,
    "at": 44.14,
    "fade_in": 0.05,
-   "fade_out": 0.1
+   "fade_out": 0.1,
+   "gate": -42.5
   },
   {
    "clip": "../work/vocals/f_050.wav",
@@ -129,7 +138,8 @@
    "dur": 4.52,
    "at": 48.89,
    "fade_in": 0.05,
-   "fade_out": 0.02
+   "fade_out": 0.02,
+   "gate": -43.1
   },
   {
    "clip": "../work/vocals/f_11560.wav",
@@ -137,7 +147,8 @@
    "dur": 1.56,
    "at": 53.75,
    "fade_in": 0.05,
-   "fade_out": 0.15
+   "fade_out": 0.15,
+   "gate": -32.2
   },
   {
    "clip": "../work/vocals/f_11560.wav",
@@ -145,7 +156,8 @@
    "dur": 1.83,
    "at": 55.53,
    "fade_in": 0.05,
-   "fade_out": 0.15
+   "fade_out": 0.15,
+   "gate": -32.2
   },
   {
    "clip": "../work/vocals/f_11560.wav",
@@ -153,7 +165,8 @@
    "dur": 2.69,
    "at": 57.68,
    "fade_in": 0.05,
-   "fade_out": 0.15
+   "fade_out": 0.15,
+   "gate": -32.2
   },
   {
    "clip": "../work/vocals/f_12250.wav",
@@ -161,7 +174,8 @@
    "dur": 1.5,
    "at": 60.78,
    "fade_in": 0.05,
-   "fade_out": 0.15
+   "fade_out": 0.15,
+   "gate": -43.5
   },
   {
    "clip": "../work/vocals/f_12250.wav",
@@ -169,19 +183,14 @@
    "dur": 2.55,
    "at": 62.68,
    "fade_in": 0.05,
-   "fade_out": 0.06
+   "fade_out": 0.06,
+   "gate": -43.5
   }
  ],
  "voice_level": 0.22,
  "riser_dur": 0.65,
  "boom_volume": 0.6,
  "sfx": [
-  {
-   "type": "drone",
-   "t": 0.0,
-   "dur": 4.75,
-   "volume": 1.0
-  },
   {
    "type": "riser",
    "t": 4.55,
