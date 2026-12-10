@@ -527,3 +527,91 @@ compounds subscriber loyalty over time.
   ако ползваш кадри или персонажи от сериала.
 - Видеото всъщност рекламира собствения му софтуер (**produce.so**). Не съм проверявал
   нито софтуера, нито числата.
+
+---
+
+## 7. Автоматизирани TikTok Shop видеа: Claude да построи „двигател"
+
+- **Линк:** https://www.instagram.com/reel/DgWY64kIypP/
+- **Записано на:** 2026-12-10
+- **Език:** английски
+- **Дължина:** ~110 сек
+- **Автор:** @oogwaybusiness (Instagram и TikTok); TikTok акаунтът на екрана е `meesteroogway`
+- **Тема:** автоматично правене и публикуване на TikTok Shop видеа (фото карусели) за
+  афилиейт комисиона, без да се харчи много от лимита на Claude
+
+### Основната идея
+
+Ако Claude прави всяко видео сам, това изяжда много от лимита ти. Затова накарай Claude да
+**напише Python скриптове („двигател")**, които вършат повтарящата се работа без Claude.
+AI се ползва само там, където трябва решение. Изграждането отначало струва лимит, после
+спестява много. Важи за всеки проект, не само за TikTok.
+
+### Стъпките
+
+1. **Проучване:** сайтове, които следят TikTok Shop, показват най-продаваните продукти в
+   твоята държава (за деня или седмицата) и най-успешните видеа за даден продукт. Свързваш
+   ги с Claude. На екрана: „Top Selling TikTok Shop Products in the Netherlands". Името на
+   сайта не се казва. Можеш да питаш Claude да ти намери такива сайтове за твоя проект.
+2. **Изображения:** Claude сам не прави такива снимки, но **пише промптовете и насочва
+   ChatGPT или Google („Omni")** да правят реалистични снимки на модели с продукта.
+   Примерът на екрана е чанта Cabau.
+3. **Двигателят:** скриптове като `generate.py`, `inspect_clip.py`, `assemble.py` правят
+   изображенията, проверяват ги, сглобяват карусела, слагат надписи и публикуват
+   автоматично.
+4. **Публикуване:** карусели в TikTok с текст, напр.
+   *„Santa can u please give me a man this Christmas dressed like this"*.
+
+### Твърденията на автора
+
+- „5k тази седмица, напълно автоматично". На екрана: 9M гледания, +204 последователи,
+  **$4,934.23 est. rewards** за 7 дни.
+- **$20–30k на месец** комисиони от TikTok Shop.
+- Не споделя двигателя си, но обещава безплатни уроци в профила си.
+
+### Транскрипт (оригинал)
+
+> Thank you, Claude and ChatGPT. I just made 5k this week fully automated, while barely
+> spending any usage. And in this video, I'm going to teach you how you can do it as well.
+>
+> What I do: I make TikTok Shop videos that sells products. This is all the content it makes,
+> and it automatically posted, obviously with captions.
+>
+> The problem: if Claude does this automatically, it's going to cost a lot of usage. But if
+> you teach Claude to create an engine that does this for you by creating Python scripts, it
+> costs zero usage. This can be done for every project that you do.
+>
+> But before Claude can start, it has to know what works and what sells. Good thing you have
+> websites like these that track everything that you can connect with Claude. This site shows
+> you the best-selling products in your country from this week or daily. And they also show
+> you the best-performing videos in your country or in different countries for the same
+> product that you're looking for. And whatever you build, you can ask Claude to find your
+> websites like this that will help you with your project.
+>
+> Once you have that data, it's time to build. Claude can't build images like this, but it
+> can use ChatGPT or Google Omni to do. Claude can direct them to make really realistic
+> pictures like these by doing the proper prompting. But doing all these steps, it costs
+> Claude a lot of usage unless you create the engine. So instead of telling Claude "do
+> everything", make it create an engine that does everything without needing Claude in the
+> future. Well, at least not for everything, but some things like decision-making does need
+> AI to be done proper.
+>
+> Now, in the beginning, it will cost usage to build this, but in the future, it will save
+> you so much, especially if you keep consistently using your project. This is how I make
+> consistent 20 to 30k a month commission on TikTok Shop.
+>
+> Now, I'm not going to share you guys my engine unless one of you guys pay me a lot of
+> money. But I can teach you guys how to set this up step-by-step so you guys don't spend any
+> usage and make the maximum amount of money from your project as possible. If you guys want
+> to learn how to do that, follow me on Instagram and TikTok @oogwaybusiness. I'll teach
+> everything there for free.
+
+### Мои бележки (не са от видеото)
+
+- **Най-ценното тук е съветът за „двигателя".** Claude да напише скриптове веднъж, вместо да
+  върши една и съща работа всеки път. Това наистина пести лимит и важи за всеки
+  повтарящ се процес.
+- Цифрите не съвпадат напълно. На екрана е „Est. rewards" ($4,934), което прилича на
+  възнаграждение за гледания, а не на комисиона от продажби в TikTok Shop. Не са проверени.
+- AI снимки на хора с продукт трябва да се **отбелязват като AI съдържание** в TikTok.
+  Подвеждащо представяне на продукт може да наруши правилата на TikTok Shop.
