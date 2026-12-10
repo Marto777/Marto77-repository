@@ -39,14 +39,16 @@ def caps(words, t_from, t_to, at, style="sub", y=None, color=None, size=None, em
     return out
 
 
-voice, captions = [], []
 
 
-_env = {}
+sys.path.insert(0, os.path.join(HERE, "..", "tools"))
+from words2captions import TOK, parse  # noqa: E402
+
+_env, _words = {}, {}
 
 
 def envelope(name, hop=0.01):
-    """Speech loudness (dB) of a voice stem, one value per `hop` seconds."""
+    """Speech loudness (dB, 10 ms steps) of a voice stem and where someone is talking."""
     if name not in _env:
         raw = subprocess.check_output(["ffmpeg", "-v", "error", "-i", os.path.join(HERE, V, name + ".wav"),
                                        "-ac", "1", "-ar", "16000", "-f", "f32le", "-"])
@@ -54,99 +56,143 @@ def envelope(name, hop=0.01):
         n = int(16000 * hop)
         frames = x[:len(x) // n * n].reshape(-1, n)
         db = 20 * np.log10(np.sqrt((frames ** 2).mean(axis=1)) + 1e-9)
-        _env[name] = db - np.percentile(db, 97)
+        db -= np.percentile(db, 97)
+        thr = float(np.clip(np.percentile(db, 5) + 9, -34, -22))   # just above this stem's noise floor
+        _env[name] = (db, db > thr)
     return _env[name]
 
 
-def snap(name, a, b, lead=0.10, tail=0.18, hop=0.01):
-    """Move the cut points of line [a, b] into the silence around its words, so
-    no word is clipped: start `lead` s before the first sound, end `tail` s
-    after the last, never reaching into the neighbouring words. Where words run
-    together, cut at the quietest point instead."""
-    db = envelope(name, hop)
-    thr = float(np.clip(np.percentile(db, 5) + 9, -34, -22))   # just above this stem's floor
-    on = db > thr
-    gap = 6                                         # ignore dips < 60 ms inside words
-    idx = np.flatnonzero(on)
-    if len(idx):
-        holes = np.flatnonzero(np.diff(idx) <= gap)
-        for h in holes:
-            on[idx[h]:idx[h + 1]] = True
-    n = len(db)
-    i, j = int(round(a / hop)), min(n - 1, int(round(b / hop)))
-    # start
-    if on[i]:
-        lo = i
-        while lo > 0 and on[lo - 1] and i - lo < 15:
-            lo -= 1
-        if lo > 0 and on[lo - 1]:                   # joined to the word before
-            w0 = max(0, i - 15)
-            start = (w0 + int(np.argmin(db[w0:i + 3]))) * hop
-        else:
-            start = max(0.0, lo * hop - lead)
-    else:
-        lo = i
-        while lo < j and not on[lo]:
-            lo += 1
-        prev = i
-        while prev > 0 and not on[prev]:
-            prev -= 1
-        start = max(lo * hop - lead, (prev + 1) * hop + 0.03 if on[prev] else 0.0)
-    # end
-    if on[j]:
-        hi = j
-        while hi < n - 1 and on[hi + 1] and hi - j < 50:
-            hi += 1
-        if hi < n - 1 and on[hi + 1]:               # joined to the word after
-            w1 = min(n, j + 51)
-            end = (j - 5 + int(np.argmin(db[j - 5:w1]))) * hop
-        else:
-            nxt = hi + 1
-            while nxt < n - 1 and not on[nxt]:
-                nxt += 1
-            end = min((hi + 1) * hop + tail, nxt * hop - 0.03 if on[nxt] else 1e9)
-    else:
-        hi = j
-        while hi > 0 and not on[hi]:
-            hi -= 1
-        nxt = j
-        while nxt < n - 1 and not on[nxt]:
-            nxt += 1
-        end = min((hi + 1) * hop + tail, nxt * hop - 0.03 if on[nxt] else 1e9)
-    return round(start, 3), round(min(end, n * hop), 3)
+def words(name):
+    """[start, end, word, end_is_known] per word of a transcript."""
+    if name not in _words:
+        text = open(os.path.join(HERE, "words", name + ".txt")).read()
+        known = [m.group(2) is not None for m in TOK.finditer(text)]
+        _words[name] = [w + [k] for w, k in zip(parse(text), known)]
+    return _words[name]
 
 
-def line(clip, words, a, b, at, **kw):
-    """Voice line [a, b] of a clip placed at output time `at`, with subtitles.
-    The voice is the stem without the video's music, cut in the silences."""
+def quiet_runs(on, i0, i1):
+    """Stretches of silence that touch frames i0..i1, as (first, last) frame pairs."""
+    runs, k = [], max(0, i0)
+    while k <= min(i1, len(on) - 1):
+        if not on[k]:
+            r0 = k
+            while r0 > 0 and not on[r0 - 1]:
+                r0 -= 1
+            r1 = k
+            while r1 < len(on) - 1 and not on[r1 + 1]:
+                r1 += 1
+            runs.append((r0, r1))
+            k = r1 + 1
+        else:
+            k += 1
+    return runs
+
+
+def cut(name, a, b, lead=0.08, tail=0.25, hop=0.01):
+    """Cut points for the sentence whose first and last words start at a and b
+    (transcript times). The cuts sit in the silence before and after the
+    sentence: nothing of the words around it gets in, nothing of it is lost.
+    Returns (start, onset, offset, end): the cut and where the speech begins/ends."""
+    db, on = envelope(name, hop)
+    W = words(name)
+    k0 = min(range(len(W)), key=lambda k: abs(W[k][0] - a))
+    k1 = min(range(len(W)), key=lambda k: abs(W[k][0] - b))
+    prev = W[k0 - 1] if k0 > 0 else None
+    nxt = W[k1 + 1] if k1 + 1 < len(W) else None
+    F = lambda t: int(round(t / hop))  # noqa: E731
+    # before the sentence: the silence closest to its first word
+    lo = F(max(prev[0] + 0.10, a - 0.8)) if prev else 0
+    runs = quiet_runs(on, lo, F(a + 0.12))
+    good = [r for r in runs if r[1] - r[0] >= 4]
+    if good or runs:
+        r0, r1 = (good or sorted(runs, key=lambda r: r[1] - r[0]))[-1]
+        onset = (r1 + 1) * hop
+        start = max(r0 * hop + (0.02 if prev else 0.0), onset - lead)
+    else:  # no pause at all: cut at the quietest point
+        d = lo + int(np.argmin(db[lo:F(a + 0.12) + 1]))
+        start = onset = d * hop
+    # after it: the pause after its last word (a word written "start-end" in the
+    # transcript is searched from its end, so a long "Yeah?" is not cut short)
+    last_end = W[k1][1] if W[k1][3] else b
+    lo = F(max(b + 0.12, last_end - 0.15))
+    hi = F(min(nxt[0] + 0.45, last_end + 2.0)) if nxt else len(db) - 1
+    runs = quiet_runs(on, lo, hi)
+    soft = F(nxt[0] + 0.1) if nxt else len(db)
+    tiers = ([r for r in runs if r[1] - r[0] >= 8 and r[0] <= soft],   # a real pause before the next word
+             [r for r in runs if r[1] - r[0] >= 3 and r[0] <= soft],   # a short one (fast speech)
+             [r for r in runs if r[1] - r[0] >= 8])                    # the transcript was early
+    pick = next((t[0] if k != 1 else max(t, key=lambda r: r[1] - r[0]) for k, t in enumerate(tiers) if t), None)
+    if pick:
+        offset = pick[0] * hop
+        end = offset + tail if pick[1] >= len(db) - 1 else min(offset + tail, (pick[1] + 1) * hop - 0.02)
+    else:
+        hi2 = F(nxt[0] + 0.1) if nxt else len(db) - 1
+        d = lo + int(np.argmin(db[lo:max(lo + 1, hi2)]))
+        offset = end = d * hop
+    return round(start, 3), round(onset, 3), round(offset, 3), round(max(end, offset), 3)
+
+
+voice, captions = [], []
+_last = [0.0]  # where the previous sentence ended, in output time
+
+
+def line(clip, words_file, a, b, at=None, gap=None, **kw):
+    """One sentence: words from a to b (transcript start times of its first and
+    last word) of a clip's voice stem. It starts speaking at output time `at`,
+    or `gap` seconds after the previous sentence ended. Subtitles follow it."""
     name = clip.replace(".mp4", "")
-    s, e = snap(name, a, b)
-    s = max(s, a - at)                              # nothing before 0:00
-    voice.append({"clip": V + name + ".wav", "start": s, "dur": round(e - s, 3),
-                  "at": round(at - (a - s), 3), "fade_in": 0.05, "fade_out": 0.12})
-    captions.extend(caps(words, a, b, at + 0.0, **kw))
+    start, onset, offset, end = cut(name, a, b)
+    out_onset = at if at is not None else _last[0] + gap
+    shift = out_onset - onset
+    voice.append({"clip": V + name + ".wav", "start": start, "dur": round(end - start, 3),
+                  "at": round(start + shift, 3),
+                  "fade_in": round(min(0.05, max(0.005, onset - start)), 3),
+                  "fade_out": round(min(0.15, max(0.01, end - offset)), 3)})
+    # subtitles: the transcript can be ~0.4 s off, so each one waits for the
+    # speech to actually start, and the last one leaves soon after the sentence
+    db, on = envelope(name)
+    cs = caps(words_file, a - 0.01, b + 0.01, a - 0.01 + shift, **kw)
+    for k, c in enumerate(cs):
+        t0, t1 = c["t"], c["t"] + c["dur"]
+        i = int(round((t0 - shift) * 100))
+        n = 0
+        while 0 <= i < len(on) - 1 and not on[i] and n < 60:
+            i, n = i + 1, n + 1
+        t0 = out_onset - 0.02 if k == 0 else max(t0 + n * 0.01, out_onset - 0.03)
+        if k == len(cs) - 1:
+            t1 = min(t1, offset + shift + 0.35)
+        c["t"], c["dur"] = round(t0, 2), round(max(0.3, t1 - t0), 2)
+    for c0, c1 in zip(cs, cs[1:]):   # never two on screen at once
+        c0["dur"] = round(min(c0["dur"], c1["t"] - c0["t"]), 2)
+    captions.extend(cs)
+    _last[0] = offset + shift
 
 
 # ---------------------------------------------------------------- dialogue + narration
 # cold open
-line("f_11560.mp4", "f_11560.txt", 28.00, 29.30, 0.30, size=72)                     # Are you betraying us?
-line("f_11560.mp4", "f_11560.txt", 31.55, 33.95, 1.95, color=RED, size=84)          # I mean... yeah?
-# act 1 narration
-# one continuous take of the narration (source 0-53 s), so no line ends on a clip edge
-line("n_000.mp4", "n_000.txt", 0.00, 7.50, 6.60, emph=["invisible=" + ",".join(map(str, PURPLE))])
-line("n_000.mp4", "n_000.txt", 8.00, 14.50, 14.50, emph=["enderpearl=120,255,200"])
-line("n_000.mp4", "n_000.txt", 14.70, 24.05, 21.45,                                   # The Mafia only had one rule...
-     emph=["invisible=" + ",".join(map(str, PURPLE)), "forever=255,70,70", "void=170,120,255"])
-line("n_000.mp4", "n_000.txt", 36.55, 43.15, 32.00, emph=["tomb=255,200,90"])
-line("n_000.mp4", "n_000.txt", 43.24, 51.90, 39.30, emph=["destroy=255,70,70", "conquerors=255,200,90"])
+# each line is one whole sentence (first word, last word: transcript start times)
+P_ = ",".join(map(str, PURPLE))
+line("f_11560.mp4", "f_11560.txt", 28.06, 28.84, at=0.36, size=72)                  # Are you betraying us?
+line("f_11560.mp4", "f_11560.txt", 31.60, 32.06, at=2.00, color=RED, size=84)       # I mean... yeah?
+# act 1: Flame's narration from one continuous take, a clear pause after every sentence
+SENT = 0.55
+line("n_000.mp4", "n_000.txt", 0.02, 7.08, at=6.62, emph=["invisible=" + P_])         # Over two years ago ... ever exist.
+line("n_000.mp4", "n_000.txt", 8.04, 14.08, gap=SENT, emph=["enderpearl=120,255,200"])  # Thousands of players ... stasis chamber.
+line("n_000.mp4", "n_000.txt", 14.72, 17.52, gap=SENT, emph=["invisible=" + P_])       # The Mafia only had one rule, stay invisible.
+line("n_000.mp4", "n_000.txt", 18.50, 23.66, gap=SENT,                                 # If anyone broke it ... forever.
+     emph=["forever=255,70,70", "void=170,120,255"])
+line("n_000.mp4", "n_000.txt", 36.58, 42.78, gap=SENT, emph=["tomb=255,200,90"])      # But then, the Mafia was defeated ... outer end.
+line("n_000.mp4", "n_000.txt", 43.26, 46.84, gap=SENT, emph=["conquerors=255,200,90"])  # Today, ... searching for that tomb.
+line("n_000.mp4", "n_000.txt", 47.44, 51.26, gap=SENT, emph=["destroy=255,70,70"])    # If they find it ... entire server.
 # act 2
-line("f_050.mp4", "f_050.txt", 1.95, 6.30, 48.90, emph=["tomb=255,200,90"])
-line("f_11560.mp4", "f_11560.txt", 14.48, 15.95, 53.75, color=RED, size=72)          # You think I'm here to save you?
-line("f_11560.mp4", "f_11560.txt", 16.18, 17.85, 55.50, color=RED, size=72)          # How do you think they knew...
-line("f_11560.mp4", "f_11560.txt", 20.35, 22.95, 57.60, color=RED, size=72)          # I was the one who told them...
-line("f_12250.mp4", "f_12250.txt", 4.76, 6.12, 60.80, size=72)              # You have the power of null?
-line("f_12250.mp4", "f_12250.txt", 8.70, 11.15, 62.70, color=RED, size=80,
-     emph=["null=" + ",".join(map(str, PURPLE))])                                   # Yep, the power of null is on my side now
+line("f_050.mp4", "f_050.txt", 2.02, 5.86, at=48.97, emph=["tomb=255,200,90"])        # As a former high-ranking mafia member, I know where that tomb is.
+line("f_11560.mp4", "f_11560.txt", 14.56, 15.58, at=53.83, color=RED, size=72)       # You think I'm here to save you?
+line("f_11560.mp4", "f_11560.txt", 16.24, 17.44, gap=SENT, color=RED, size=72)       # How do you think they knew you were coming?
+line("f_11560.mp4", "f_11560.txt", 20.40, 22.56, gap=SENT, color=RED, size=72)       # I was the one who told them you guys were coming here.
+line("f_12250.mp4", "f_12250.txt", 4.82, 5.72, at=60.86, size=72)                    # You have the power of null?
+line("f_12250.mp4", "f_12250.txt", 8.76, 10.86, at=62.76, color=RED, size=80,
+     emph=["null=" + P_])                                                            # Yep, the power of null is on my side now, Flame.
 
 # captions over the crowded arena shot sit higher
 for c in captions:
@@ -228,6 +274,8 @@ recipe = {
     "duck_under_voice": 0.45,
     "duck_window": 0.5,
     "duck_smooth": 0.35,
+    "duck_hold": 1.2,          # the music stays down through the pauses between sentences
+    "voice_norm": "clip",      # one level per speaker, not per line
     "voice": voice,
     "voice_level": 0.22,
     "riser_dur": 0.65,

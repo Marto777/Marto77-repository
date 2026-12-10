@@ -545,9 +545,14 @@ def render(recipe_path, preview=False, audio_only=False):
         add_at(music_bus, seg, b.get("at", 0.0))
     voice_bus = np.zeros_like(music_bus)
     voices = recipe.get("voice", [])
-    for v in voices:  # voice lines laid over any shot: {clip, start, dur, at, volume}
-        seg = load_audio(P(v["clip"]), v["start"], v["dur"])
-        seg *= recipe.get("voice_level", 0.22) * v.get("volume", 1.0) / active_rms(seg)
+    segs = [load_audio(P(v["clip"]), v["start"], v["dur"]) for v in voices]
+    ref = {}
+    if recipe.get("voice_norm") == "clip":  # one gain per source: a speaker keeps their own dynamics
+        for v, seg in zip(voices, segs):
+            ref.setdefault(v["clip"], []).append(seg)
+        ref = {k: active_rms(np.vstack(x)) for k, x in ref.items()}
+    for v, seg in zip(voices, segs):  # voice lines laid over any shot: {clip, start, dur, at, volume}
+        seg *= recipe.get("voice_level", 0.22) * v.get("volume", 1.0) / (ref.get(v["clip"]) or active_rms(seg))
         fi = min(len(seg) // 3, int(v.get("fade_in", 0.06) * SR))
         fo = min(len(seg) // 3, int(v.get("fade_out", 0.15) * SR))
         if fi:
@@ -561,6 +566,13 @@ def render(recipe_path, preview=False, audio_only=False):
         win = int(recipe.get("duck_window", 0.45) * SR)
         e = np.convolve(m, np.ones(win) / win, mode="same")
         e = np.clip(e / (e.max() * 0.25 + 1e-9), 0, 1)
+        hold = recipe.get("duck_hold", 0.0)  # stay down through pauses shorter than this
+        if hold > 0:
+            step = SR // 100
+            ed = e[:len(e) // step * step].reshape(-1, step).max(axis=1)
+            h = max(1, int(hold * 100))
+            ed = np.lib.stride_tricks.sliding_window_view(np.pad(ed, (h // 2, h - h // 2 - 1), mode="edge"), h).max(axis=1)
+            e = np.interp(np.arange(len(e)), np.arange(len(ed)) * step + step / 2, ed)
         win2 = int(recipe.get("duck_smooth", 0.35) * SR)  # smooth the gain so it breathes, not pumps
         e = np.convolve(e, np.ones(win2) / win2, mode="same")
         music_bus *= (1 - depth * e)[:, None]
