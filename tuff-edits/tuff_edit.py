@@ -12,6 +12,11 @@ Timeline:
            fast -> slow -> fast speed ramp, RGB split, motion blur
   end    - hard cut on a beat, no fade, so the video loops
 
+Story edits (60-90 s) use the same timeline with a long intro: narration
+voice lines over a music "bed", automatic ducking of the music under speech,
+a volume curve for the build-up (and the silence before the drop), black
+letterbox shots, fades to black and title cards at any time.
+
 Usage:
   python3 tuff_edit.py recipe.json            # full render
   python3 tuff_edit.py recipe.json --preview  # half resolution, fast
@@ -276,6 +281,69 @@ def blend_rgba(frame, rgba, cx, cy, scale=1.0, alpha=1.0):
     frame[fy0:fy1, fx0:fx1] = (roi * (1 - a) + sub[..., :3].astype(np.float32) * a).astype(np.uint8)
 
 
+def synth_boom(volume=0.55, seed=3):
+    rng = np.random.default_rng(seed)
+    n = int(1.2 * SR)
+    tt = np.arange(n) / SR
+    f = 55 * np.exp(-tt * 2.2) + 32
+    boom = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 3.2)
+    boom += rng.normal(0, 1, n) * np.exp(-tt * 28) * 0.35
+    return (boom * volume).astype(np.float32)
+
+
+def synth_riser(dur=1.2, volume=1.0, seed=4):
+    rng = np.random.default_rng(seed)
+    n = int(dur * SR)
+    tt = np.linspace(0, 1, n)
+    hp = np.concatenate([[0], np.diff(rng.normal(0, 1, n))])  # bright noise
+    return (hp * tt ** 2.5 * 0.08 * volume).astype(np.float32)
+
+
+def synth_whoosh(dur=0.6, volume=1.0, seed=5):
+    rng = np.random.default_rng(seed)
+    n = int(dur * SR)
+    tt = np.linspace(0, 1, n)
+    noise = rng.normal(0, 1, n)
+    lp = np.convolve(noise, np.ones(24) / 24, mode="same")  # darker noise
+    env = np.sin(np.pi * tt) ** 2
+    return (lp * env * 0.35 * volume).astype(np.float32)
+
+
+def add_at(mix, sig, t):
+    i0 = int(t * SR)
+    if i0 >= len(mix):
+        return
+    if i0 < 0:
+        sig, i0 = sig[-i0:], 0
+    n = min(len(sig), len(mix) - i0)
+    mix[i0:i0 + n] += sig[:n, None] if sig.ndim == 1 else sig[:n]
+
+
+def draw_card(fr, R, card, age):
+    """Glitch title card: RGB jitter on entry, fade out at the end."""
+    W, H = R.W, R.H
+    dur = card.get("dur", 1.3)
+    ty = card.get("y", 0.70)
+    fin = card.get("fade_in", 0.0)
+    fade_a = 1.0 if age < dur - 0.2 else max(0.0, (dur - age) / 0.2)
+    if fin > 0:
+        fade_a *= min(1.0, age / fin)
+    size = card.get("size", 150)
+    img = R.text.get(card["text"].upper(), size, tuple(card.get("color", [255, 255, 255])))
+    glitch = card.get("glitch", True)
+    jit = int(10 * R.scale * math.exp(-age * 5)) if glitch else 0
+    sc = 1.0 + 0.25 * math.exp(-age * 14) if glitch else 1.0
+    if jit:
+        red = img.copy(); red[..., :2] = 0
+        blu = img.copy(); blu[..., 1:] = 0
+        blend_rgba(fr, red, W / 2 + jit, H * ty, sc, 0.7 * fade_a)
+        blend_rgba(fr, blu, W / 2 - jit, H * ty, sc, 0.7 * fade_a)
+    blend_rgba(fr, img, W / 2, H * ty, sc, fade_a)
+    if card.get("sub"):
+        sub = R.text.get(card["sub"].upper(), card.get("sub_size", 58), tuple(card.get("sub_color", [200, 160, 255])))
+        blend_rgba(fr, sub, W / 2, H * ty + size * 0.75 * R.scale, 1.0, fade_a)
+
+
 # ----------------------------------------------------------------------- render
 MODES = {  # foreground aspect (w/h) inside the 9:16 frame
     "wide": 16 / 9,
@@ -304,7 +372,7 @@ class Renderer:
         self.bg_bright = recipe.get("bg_brightness", 0.45)
 
     # one source frame -> composed 9:16 frame
-    def compose(self, src, mode, focus, zoom, dx, dy, angle):
+    def compose(self, src, mode, focus, zoom, dx, dy, angle, bg_mode="blur"):
         W, H = self.W, self.H
         sh, sw = src.shape[:2]
         aspect = MODES.get(mode, 1.0)
@@ -330,6 +398,11 @@ class Renderer:
         fg = cv2.warpAffine(src, M, (fw, fh), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
         if fw == W and fh == H:
             return fg
+        if bg_mode == "black":  # cinema letterbox
+            bg = np.zeros((H, W, 3), np.uint8)
+            y0, x0 = (H - fh) // 2, (W - fw) // 2
+            bg[y0:y0 + fh, x0:x0 + fw] = fg
+            return bg
         # blurred, darkened cover of the same frame as background
         small = cv2.resize(src, (max(8, sw // 24), max(8, sh // 24)), interpolation=cv2.INTER_AREA)
         bh = H
@@ -427,7 +500,12 @@ def render(recipe_path, preview=False):
 
     # ---------------- audio
     off = recipe.get("music_offset", 0.0)
-    mus = load_audio(music, off, total)
+    if off >= 0:
+        mus = load_audio(music, off, total)
+    else:  # music starts -off seconds into the edit
+        mus = np.vstack([np.zeros((int(round(-off * SR)), 2), np.float32),
+                         load_audio(music, 0.0, max(0.1, total + off))])
+        mus = mus[:int(round(total * SR))]
     nd = int(drop_out * SR)
     # loudness: music is levelled by how loud it is after the drop, voices by
     # how loud the speech is, so every edit comes out balanced the same way
@@ -439,7 +517,22 @@ def render(recipe_path, preview=False):
     env[:nd] = duck
     fade = int(0.05 * SR)
     env[max(0, nd - fade):nd] = np.linspace(duck, 1, min(fade, nd))
-    mix = mus * env[:, None] * recipe.get("music_volume", 1.0)
+    curve = recipe.get("music_curve")  # [[t, gain], ...] before the drop
+    if curve:
+        ts = np.arange(nd) / SR
+        env[:nd] = np.interp(ts, [p[0] for p in curve], [p[1] for p in curve])
+    music_bus = mus * env[:, None] * recipe.get("music_volume", 1.0)
+    for b in recipe.get("beds", []):  # extra music under the story: {file, at, offset, dur, level, fade_in, fade_out}
+        dur = b.get("dur", total - b.get("at", 0.0))
+        seg = load_audio(P(b["file"]), b.get("offset", 0.0), dur)
+        seg *= b.get("level", 0.08) / rms(seg)
+        fi, fo = int(b.get("fade_in", 0.5) * SR), int(b.get("fade_out", 1.0) * SR)
+        if fi:
+            seg[:fi] *= np.linspace(0, 1, fi)[:, None]
+        if fo:
+            seg[-fo:] *= np.linspace(1, 0, fo)[:, None]
+        add_at(music_bus, seg, b.get("at", 0.0))
+    voice_bus = np.zeros_like(music_bus)
     voices = recipe.get("voice", [])
     for v in voices:  # voice lines laid over any shot: {clip, start, dur, at, volume}
         seg = load_audio(P(v["clip"]), v["start"], v["dur"])
@@ -447,9 +540,17 @@ def render(recipe_path, preview=False):
         f = int(0.03 * SR)
         seg[:f] *= np.linspace(0, 1, f)[:, None]
         seg[-f:] *= np.linspace(1, 0, f)[:, None]
-        i0 = int(v["at"] * SR)
-        n = min(len(seg), len(mix) - i0)
-        mix[i0:i0 + n] += seg[:n]
+        add_at(voice_bus, seg, v["at"])
+    depth = recipe.get("duck_under_voice", 0.0)  # 0..1, music dips while someone speaks
+    if depth > 0 and voices:
+        m = np.abs(voice_bus).mean(axis=1)
+        win = int(0.25 * SR)
+        e = np.convolve(m, np.ones(win) / win, mode="same")
+        e = np.clip(e / (e.max() * 0.25 + 1e-9), 0, 1)
+        win2 = int(0.15 * SR)  # smooth the gain so it breathes, not pumps
+        e = np.convolve(e, np.ones(win2) / win2, mode="same")
+        music_bus *= (1 - depth * e)[:, None]
+    mix = music_bus + voice_bus
     for s in shots:
         vol = s.get("audio", 1.0 if (s["kind"] == "intro" and not voices) else 0.0)
         if vol <= 0:
@@ -460,24 +561,24 @@ def render(recipe_path, preview=False):
         n = min(len(seg), len(mix) - i0)
         mix[i0:i0 + n] += seg[:n]
     # synthesized impact at the drop and a riser into it (no samples needed)
-    rng = np.random.default_rng(3)
     if recipe.get("boom", True):
-        n = int(1.2 * SR)
-        tt = np.arange(n) / SR
-        f = 55 * np.exp(-tt * 2.2) + 32
-        boom = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 3.2)
-        boom += rng.normal(0, 1, n) * np.exp(-tt * 28) * 0.35
-        boom = (boom * recipe.get("boom_volume", 0.55)).astype(np.float32)
-        k = min(n, len(mix) - nd)
-        mix[nd:nd + k] += boom[:k, None]
+        add_at(mix, synth_boom(recipe.get("boom_volume", 0.55)), drop_out)
     if recipe.get("riser", True) and drop_out > 1.0:
-        n = int(min(1.2, drop_out) * SR)
-        tt = np.linspace(0, 1, n)
-        noise = rng.normal(0, 1, n)
-        # crude rising high-pass: difference of noise grows brighter over time
-        hp = np.concatenate([[0], np.diff(noise)])
-        riser = (hp * tt ** 2.5 * 0.08 * recipe.get("riser_volume", 1.0)).astype(np.float32)
-        mix[nd - n:nd] += riser[:, None]
+        d = min(recipe.get("riser_dur", 1.2), drop_out)
+        add_at(mix, synth_riser(d, recipe.get("riser_volume", 1.0)), drop_out - d)
+    for fx in recipe.get("sfx", []):  # {type: boom|riser|whoosh, t, volume, dur}
+        kind = fx["type"]
+        if kind == "boom":
+            sig = synth_boom(fx.get("volume", 0.5), seed=int(fx["t"] * 10))
+        elif kind == "riser":
+            sig = synth_riser(fx.get("dur", 1.2), fx.get("volume", 1.0))
+            add_at(mix, sig, fx["t"] - len(sig) / SR)
+            continue
+        else:
+            sig = synth_whoosh(fx.get("dur", 0.6), fx.get("volume", 1.0))
+            add_at(mix, sig, fx["t"] - len(sig) / (2 * SR))
+            continue
+        add_at(mix, sig, fx["t"])
     mix = np.tanh(mix * 1.15)                      # soft limiter
     mix *= 0.89 / (np.abs(mix).max() + 1e-9)
     wav = out.replace(".mp4", "_audio.f32")
@@ -500,6 +601,10 @@ def render(recipe_path, preview=False):
     captions = recipe.get("captions", [])
     wm = recipe.get("watermark")
     flash_beats = set(recipe.get("flash_on_shots", []))
+    flashes = recipe.get("flashes", [])  # extra white flashes at output times
+    cards = list(recipe.get("cards", []))  # title cards at any time
+    if title:
+        cards.append(dict(title, t=drop_out))
     frame_i = 0
     for si, s in enumerate(shots):
         d = s["t1"] - s["t0"]
@@ -521,20 +626,24 @@ def render(recipe_path, preview=False):
             u = k / max(1, (n1 - n0))
             acc += (ramp_speed(u, fin, slow, fout) if ramp else sp) / fps
         need = acc + 0.1
-        reader = FrameReader(P(s["clip"]), s.get("start", 0.0), need, scale_h)
+        black = s.get("black", False)  # a black frame (cold opens, pauses)
+        reader = None if black else FrameReader(P(s["clip"]), s.get("start", 0.0), need, scale_h)
         push = s.get("push", 0.06 if montage else 0.04)
         shake_amt = s.get("shake", 26 if montage else 0) * R.scale
         punch = s.get("punch", 0.12 if montage else 0.0)
         split = s.get("split", 14 if montage else 0) * R.scale
         base_zoom = s.get("zoom", 1.0)  # >1 crops in, e.g. to hide a HUD
+        bg_mode = s.get("bg", recipe.get("bg", "blur"))
+        f_in, f_out = s.get("fade_in", 0.0), s.get("fade_out", 0.0)
+        angle_amt = s.get("tilt", 1.4 if montage else 0)
         last = None
         for k in range(n1 - n0):
             tl = k / fps  # time since cut
-            passed = reader.frames_until(src_t[k])
+            passed = reader.frames_until(src_t[k]) if reader else []
             if passed and passed[-1] is not None:
                 last = passed[-1]
             if last is None:
-                last = np.zeros((reader.h, reader.w, 3), np.uint8)
+                last = np.zeros((reader.h, reader.w, 3) if reader else (H, W, 3), np.uint8)
             src = last
             # motion blur when moving fast through the source
             if len(passed) >= 3:
@@ -543,9 +652,12 @@ def render(recipe_path, preview=False):
             env_s = math.exp(-tl * 10)
             dx = shake_amt * env_s * math.sin(tl * 70 + si)
             dy = shake_amt * 0.7 * env_s * math.cos(tl * 55 + 2 * si)
-            ang = (1.4 if montage else 0) * env_s * math.sin(tl * 40 + si)
-            fr = R.compose(src, mode, focus, zoom, dx, dy, ang)
-            fr = R.grade(fr, frame_i)
+            ang = angle_amt * env_s * math.sin(tl * 40 + si)
+            if black:
+                fr = np.zeros((H, W, 3), np.uint8)
+            else:
+                fr = R.compose(src, mode, focus, zoom, dx, dy, ang, bg_mode)
+                fr = R.grade(fr, frame_i)
             if split > 0:
                 fr = R.rgb_split(fr, split * math.exp(-tl * 14))
             t_abs = (n0 + k) / fps
@@ -555,39 +667,44 @@ def render(recipe_path, preview=False):
                 fl = math.exp(-(t_abs - drop_out) * 9)
             elif si in flash_beats:
                 fl = 0.55 * math.exp(-tl * 14)
+            for ft in flashes:
+                if 0 <= t_abs - ft < 0.5:
+                    fl = max(fl, 0.8 * math.exp(-(t_abs - ft) * 10))
             if fl > 0.01:
                 fr = (fr.astype(np.float32) * (1 - fl) + 255 * fl).astype(np.uint8)
+            # dip to black at shot edges
+            dim = 1.0
+            if f_in > 0 and tl < f_in:
+                dim = min(dim, tl / f_in)
+            if f_out > 0 and d - tl < f_out:
+                dim = min(dim, max(0.0, (d - tl) / f_out))
+            if dim < 1.0:
+                fr = (fr.astype(np.float32) * dim).astype(np.uint8)
             # captions (word-by-word pop)
             for c in captions:
                 ct, cd = c["t"], c.get("dur", 0.45)
                 if ct <= t_abs < ct + cd:
                     age = t_abs - ct
-                    sc = 1.0 + 0.35 * math.exp(-age * 22)
-                    img = R.text.get(c["text"].upper(), c.get("size", 92), tuple(c.get("color", [255, 255, 255])))
-                    blend_rgba(fr, img, W / 2, H * c.get("y", recipe.get("caption_y", 0.66)), sc)
-            # glitch title card after the drop
-            if title and drop_out <= t_abs < drop_out + title.get("dur", 1.3):
-                age = t_abs - drop_out
-                ty = title.get("y", 0.70)
-                fade_a = 1.0 if age < title.get("dur", 1.3) - 0.2 else (title.get("dur", 1.3) - age) / 0.2
-                jit = int(10 * R.scale * math.exp(-age * 5))
-                img = R.text.get(title["text"].upper(), title.get("size", 150), tuple(title.get("color", [255, 255, 255])))
-                sc = 1.0 + 0.25 * math.exp(-age * 14)
-                if jit:
-                    red = img.copy(); red[..., :2] = 0
-                    blu = img.copy(); blu[..., 1:] = 0
-                    blend_rgba(fr, red, W / 2 + jit, H * ty, sc, 0.7 * fade_a)
-                    blend_rgba(fr, blu, W / 2 - jit, H * ty, sc, 0.7 * fade_a)
-                blend_rgba(fr, img, W / 2, H * ty, sc, fade_a)
-                if title.get("sub"):
-                    sub = R.text.get(title["sub"].upper(), title.get("sub_size", 58), tuple(title.get("sub_color", [200, 160, 255])))
-                    blend_rgba(fr, sub, W / 2, H * ty + title.get("size", 150) * 0.75 * R.scale, 1.0, fade_a)
+                    style = c.get("style", recipe.get("caption_style", "pop"))
+                    if style == "sub":  # calm subtitle: no pop, quick fade in
+                        sc, al = 1.0, min(1.0, age / 0.08)
+                        size = c.get("size", recipe.get("sub_size", 64))
+                    else:
+                        sc, al = 1.0 + 0.35 * math.exp(-age * 22), 1.0
+                        size = c.get("size", 92)
+                    img = R.text.get(c["text"].upper(), size, tuple(c.get("color", [255, 255, 255])))
+                    blend_rgba(fr, img, W / 2, H * c.get("y", recipe.get("caption_y", 0.66)), sc, al)
+            # title cards (the drop title is one of them)
+            for cd_ in cards:
+                if cd_["t"] <= t_abs < cd_["t"] + cd_.get("dur", 1.3):
+                    draw_card(fr, R, cd_, t_abs - cd_["t"])
             if wm:
                 img = R.text.get(wm, 34, (255, 255, 255), bold=False)
                 blend_rgba(fr, img, W / 2, H * 0.83, 1.0, 0.45)
             enc.stdin.write(fr.tobytes())
             frame_i += 1
-        reader.close()
+        if reader:
+            reader.close()
         print(f"  shot {si + 1}/{len(shots)} {s['kind']:7s} {s['t0']:6.2f}-{s['t1']:6.2f}s  {os.path.basename(s['clip'])}@{s.get('start', 0):.1f}")
     enc.stdin.close()
     enc.wait()

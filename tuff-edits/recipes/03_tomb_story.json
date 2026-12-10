@@ -1,0 +1,1137 @@
+{
+ "music": "../work/music/phonk_b.mp3",
+ "bpm": 125.0,
+ "drop": 13.52,
+ "music_offset": -52.33,
+ "music_level": 0.3,
+ "music_curve": [
+  [
+   0,
+   0.0
+  ],
+  [
+   52.3,
+   0.0
+  ],
+  [
+   52.6,
+   0.35
+  ],
+  [
+   62.0,
+   0.55
+  ],
+  [
+   64.9,
+   0.6
+  ],
+  [
+   65.2,
+   0.0
+  ],
+  [
+   65.85,
+   0.0
+  ]
+ ],
+ "beds": [
+  {
+   "file": "../work/music/requiem.mp3",
+   "at": 4.55,
+   "offset": 0.0,
+   "dur": 44.35,
+   "level": 0.1,
+   "fade_in": 0.2,
+   "fade_out": 1.5
+  }
+ ],
+ "duck_under_voice": 0.55,
+ "voice": [
+  {
+   "clip": "../work/clips/f_11560.mp4",
+   "start": 28.0,
+   "dur": 1.3,
+   "at": 0.3
+  },
+  {
+   "clip": "../work/clips/f_11560.mp4",
+   "start": 31.55,
+   "dur": 2.4,
+   "at": 1.95
+  },
+  {
+   "clip": "../work/clips/f_000.mp4",
+   "start": 0.0,
+   "dur": 7.45,
+   "at": 6.6
+  },
+  {
+   "clip": "../work/clips/f_000.mp4",
+   "start": 8.0,
+   "dur": 6.55,
+   "at": 14.5
+  },
+  {
+   "clip": "../work/clips/f_000.mp4",
+   "start": 14.68,
+   "dur": 1.28,
+   "at": 21.45
+  },
+  {
+   "clip": "../work/clips/f_015.mp4",
+   "start": 0.94,
+   "dur": 8.41,
+   "at": 22.75
+  },
+  {
+   "clip": "../work/clips/f_015.mp4",
+   "start": 21.55,
+   "dur": 6.67,
+   "at": 32.0
+  },
+  {
+   "clip": "../work/clips/f_015.mp4",
+   "start": 28.25,
+   "dur": 8.74,
+   "at": 39.3
+  },
+  {
+   "clip": "../work/clips/f_050.mp4",
+   "start": 1.95,
+   "dur": 4.35,
+   "at": 48.9
+  },
+  {
+   "clip": "../work/clips/f_11560.mp4",
+   "start": 14.48,
+   "dur": 1.47,
+   "at": 53.75
+  },
+  {
+   "clip": "../work/clips/f_11560.mp4",
+   "start": 16.18,
+   "dur": 1.67,
+   "at": 55.5
+  },
+  {
+   "clip": "../work/clips/f_11560.mp4",
+   "start": 20.35,
+   "dur": 2.6,
+   "at": 57.6
+  },
+  {
+   "clip": "../work/clips/f_12250.mp4",
+   "start": 4.76,
+   "dur": 1.36,
+   "at": 60.8
+  },
+  {
+   "clip": "../work/clips/f_12250.mp4",
+   "start": 8.7,
+   "dur": 2.45,
+   "at": 62.7
+  }
+ ],
+ "voice_level": 0.22,
+ "riser_dur": 0.65,
+ "boom_volume": 0.6,
+ "sfx": [
+  {
+   "type": "riser",
+   "t": 4.55,
+   "dur": 0.7,
+   "volume": 0.8
+  },
+  {
+   "type": "boom",
+   "t": 4.55,
+   "volume": 0.55
+  },
+  {
+   "type": "whoosh",
+   "t": 48.4,
+   "volume": 0.6
+  }
+ ],
+ "flashes": [
+  4.55
+ ],
+ "caption_y": 0.74,
+ "sub_size": 66,
+ "captions": [
+  {
+   "text": "Are you",
+   "t": 0.36,
+   "dur": 0.31,
+   "style": "sub",
+   "size": 72
+  },
+  {
+   "text": "betraying us?",
+   "t": 0.62,
+   "dur": 0.97,
+   "style": "sub",
+   "size": 72
+  },
+  {
+   "text": "I mean... Yeah?",
+   "t": 2.0,
+   "dur": 2.35,
+   "style": "sub",
+   "color": [
+    255,
+    80,
+    80
+   ],
+   "size": 84
+  },
+  {
+   "text": "Over two years ago",
+   "t": 6.6,
+   "dur": 1.53,
+   "style": "sub"
+  },
+  {
+   "text": "the unstable SMP",
+   "t": 8.08,
+   "dur": 1.13,
+   "style": "sub"
+  },
+  {
+   "text": "was ruled by",
+   "t": 9.16,
+   "dur": 1.03,
+   "style": "sub"
+  },
+  {
+   "text": "the invisible",
+   "t": 10.14,
+   "dur": 0.65,
+   "style": "sub",
+   "color": [
+    200,
+    130,
+    255
+   ]
+  },
+  {
+   "text": "Mafia",
+   "t": 10.74,
+   "dur": 0.87,
+   "style": "sub"
+  },
+  {
+   "text": "one of the",
+   "t": 11.56,
+   "dur": 0.49,
+   "style": "sub"
+  },
+  {
+   "text": "most powerful",
+   "t": 12.0,
+   "dur": 0.71,
+   "style": "sub"
+  },
+  {
+   "text": "teams to ever",
+   "t": 12.66,
+   "dur": 1.07,
+   "style": "sub"
+  },
+  {
+   "text": "exist",
+   "t": 13.68,
+   "dur": 0.42,
+   "style": "sub"
+  },
+  {
+   "text": "Thousands of",
+   "t": 14.52,
+   "dur": 0.63,
+   "style": "sub"
+  },
+  {
+   "text": "players joined",
+   "t": 15.1,
+   "dur": 0.79,
+   "style": "sub"
+  },
+  {
+   "text": "the Mafia",
+   "t": 15.84,
+   "dur": 0.85,
+   "style": "sub"
+  },
+  {
+   "text": "and every one",
+   "t": 16.64,
+   "dur": 0.77,
+   "style": "sub"
+  },
+  {
+   "text": "of them was",
+   "t": 17.36,
+   "dur": 0.89,
+   "style": "sub"
+  },
+  {
+   "text": "forced to throw",
+   "t": 18.2,
+   "dur": 0.79,
+   "style": "sub"
+  },
+  {
+   "text": "an ender pearl",
+   "t": 18.94,
+   "dur": 0.73,
+   "style": "sub",
+   "color": [
+    120,
+    255,
+    200
+   ]
+  },
+  {
+   "text": "into a stasis",
+   "t": 19.62,
+   "dur": 0.99,
+   "style": "sub"
+  },
+  {
+   "text": "chamber",
+   "t": 20.56,
+   "dur": 0.54,
+   "style": "sub"
+  },
+  {
+   "text": "The Mafia only had",
+   "t": 21.51,
+   "dur": 1.33,
+   "style": "sub"
+  },
+  {
+   "text": "one rule",
+   "t": 22.77,
+   "dur": 0.99,
+   "style": "sub"
+  },
+  {
+   "text": "stay invisible",
+   "t": 23.71,
+   "dur": 1.97,
+   "style": "sub",
+   "color": [
+    200,
+    130,
+    255
+   ]
+  },
+  {
+   "text": "If anyone broke it",
+   "t": 25.65,
+   "dur": 1.53,
+   "style": "sub",
+   "y": 0.33
+  },
+  {
+   "text": "their pearl was",
+   "t": 27.13,
+   "dur": 0.67,
+   "style": "sub",
+   "y": 0.33
+  },
+  {
+   "text": "pulled into the",
+   "t": 27.75,
+   "dur": 0.75,
+   "style": "sub",
+   "y": 0.33
+  },
+  {
+   "text": "void",
+   "t": 28.45,
+   "dur": 0.65,
+   "style": "sub",
+   "color": [
+    170,
+    120,
+    255
+   ]
+  },
+  {
+   "text": "banning them",
+   "t": 29.05,
+   "dur": 0.67,
+   "style": "sub"
+  },
+  {
+   "text": "from the server",
+   "t": 29.67,
+   "dur": 0.81,
+   "style": "sub"
+  },
+  {
+   "text": "forever",
+   "t": 30.43,
+   "dur": 0.63,
+   "style": "sub",
+   "color": [
+    255,
+    70,
+    70
+   ]
+  },
+  {
+   "text": "But then",
+   "t": 32.05,
+   "dur": 0.55,
+   "style": "sub"
+  },
+  {
+   "text": "the Mafia was",
+   "t": 32.55,
+   "dur": 1.19,
+   "style": "sub"
+  },
+  {
+   "text": "defeated",
+   "t": 33.69,
+   "dur": 0.63,
+   "style": "sub"
+  },
+  {
+   "text": "and everything",
+   "t": 34.27,
+   "dur": 0.69,
+   "style": "sub"
+  },
+  {
+   "text": "they ever took",
+   "t": 34.91,
+   "dur": 0.93,
+   "style": "sub"
+  },
+  {
+   "text": "was left in",
+   "t": 35.79,
+   "dur": 1.19,
+   "style": "sub"
+  },
+  {
+   "text": "a tomb hidden",
+   "t": 36.93,
+   "dur": 0.75,
+   "style": "sub",
+   "color": [
+    255,
+    200,
+    90
+   ]
+  },
+  {
+   "text": "in the outer end",
+   "t": 37.63,
+   "dur": 1.05,
+   "style": "sub"
+  },
+  {
+   "text": "Today",
+   "t": 39.35,
+   "dur": 0.77,
+   "style": "sub"
+  },
+  {
+   "text": "the server's",
+   "t": 40.07,
+   "dur": 0.47,
+   "style": "sub"
+  },
+  {
+   "text": "most powerful",
+   "t": 40.49,
+   "dur": 0.69,
+   "style": "sub"
+  },
+  {
+   "text": "conquerors are",
+   "t": 41.13,
+   "dur": 0.93,
+   "style": "sub",
+   "color": [
+    255,
+    200,
+    90
+   ]
+  },
+  {
+   "text": "searching for",
+   "t": 42.01,
+   "dur": 0.73,
+   "style": "sub"
+  },
+  {
+   "text": "that tomb",
+   "t": 42.69,
+   "dur": 0.61,
+   "style": "sub"
+  },
+  {
+   "text": "If they find it",
+   "t": 43.91,
+   "dur": 1.11,
+   "style": "sub"
+  },
+  {
+   "text": "they'd have the",
+   "t": 44.97,
+   "dur": 0.79,
+   "style": "sub"
+  },
+  {
+   "text": "power to destroy",
+   "t": 45.71,
+   "dur": 1.01,
+   "style": "sub",
+   "color": [
+    255,
+    70,
+    70
+   ]
+  },
+  {
+   "text": "the entire",
+   "t": 46.67,
+   "dur": 0.71,
+   "style": "sub"
+  },
+  {
+   "text": "server",
+   "t": 47.33,
+   "dur": 0.73,
+   "style": "sub"
+  },
+  {
+   "text": "As a former",
+   "t": 48.97,
+   "dur": 0.69,
+   "style": "sub"
+  },
+  {
+   "text": "high-ranking",
+   "t": 49.61,
+   "dur": 0.83,
+   "style": "sub"
+  },
+  {
+   "text": "mafia member",
+   "t": 50.39,
+   "dur": 1.09,
+   "style": "sub"
+  },
+  {
+   "text": "I know where",
+   "t": 51.65,
+   "dur": 0.69,
+   "style": "sub"
+  },
+  {
+   "text": "that tomb is",
+   "t": 52.29,
+   "dur": 1.01,
+   "style": "sub",
+   "color": [
+    255,
+    200,
+    90
+   ]
+  },
+  {
+   "text": "You think I'm",
+   "t": 53.83,
+   "dur": 0.55,
+   "style": "sub",
+   "color": [
+    255,
+    80,
+    80
+   ],
+   "size": 72
+  },
+  {
+   "text": "here to save you?",
+   "t": 54.33,
+   "dur": 0.87,
+   "style": "sub",
+   "color": [
+    255,
+    80,
+    80
+   ],
+   "size": 72
+  },
+  {
+   "text": "How do you",
+   "t": 55.56,
+   "dur": 0.41,
+   "style": "sub",
+   "color": [
+    255,
+    80,
+    80
+   ],
+   "size": 72
+  },
+  {
+   "text": "think they knew",
+   "t": 55.92,
+   "dur": 0.61,
+   "style": "sub",
+   "color": [
+    255,
+    80,
+    80
+   ],
+   "size": 72
+  },
+  {
+   "text": "you were coming?",
+   "t": 56.48,
+   "dur": 0.65,
+   "style": "sub",
+   "color": [
+    255,
+    80,
+    80
+   ],
+   "size": 72
+  },
+  {
+   "text": "I was the",
+   "t": 57.65,
+   "dur": 0.57,
+   "style": "sub",
+   "color": [
+    255,
+    80,
+    80
+   ],
+   "size": 72
+  },
+  {
+   "text": "one who told",
+   "t": 58.17,
+   "dur": 0.51,
+   "style": "sub",
+   "color": [
+    255,
+    80,
+    80
+   ],
+   "size": 72
+  },
+  {
+   "text": "them you guys",
+   "t": 58.63,
+   "dur": 0.85,
+   "style": "sub",
+   "color": [
+    255,
+    80,
+    80
+   ],
+   "size": 72
+  },
+  {
+   "text": "were coming here",
+   "t": 59.43,
+   "dur": 0.75,
+   "style": "sub",
+   "color": [
+    255,
+    80,
+    80
+   ],
+   "size": 72
+  },
+  {
+   "text": "You have the",
+   "t": 60.86,
+   "dur": 0.39,
+   "style": "sub",
+   "size": 72
+  },
+  {
+   "text": "power of null?",
+   "t": 61.2,
+   "dur": 0.95,
+   "style": "sub",
+   "size": 72
+  },
+  {
+   "text": "Yep",
+   "t": 62.76,
+   "dur": 0.47,
+   "style": "sub",
+   "color": [
+    255,
+    80,
+    80
+   ],
+   "size": 80
+  },
+  {
+   "text": "the power of",
+   "t": 63.18,
+   "dur": 0.55,
+   "style": "sub",
+   "color": [
+    255,
+    80,
+    80
+   ],
+   "size": 80
+  },
+  {
+   "text": "null is on",
+   "t": 63.68,
+   "dur": 0.51,
+   "style": "sub",
+   "color": [
+    200,
+    130,
+    255
+   ],
+   "size": 80
+  },
+  {
+   "text": "my side now",
+   "t": 64.14,
+   "dur": 0.77,
+   "style": "sub",
+   "color": [
+    255,
+    80,
+    80
+   ],
+   "size": 80
+  },
+  {
+   "text": "Flame",
+   "t": 64.86,
+   "dur": 0.29,
+   "style": "sub",
+   "color": [
+    255,
+    80,
+    80
+   ],
+   "size": 80
+  }
+ ],
+ "cards": [
+  {
+   "text": "THE TOMB",
+   "sub": "OF THE MAFIA",
+   "t": 4.55,
+   "dur": 2.4,
+   "y": 0.47,
+   "size": 140,
+   "sub_size": 64
+  },
+  {
+   "text": "FLAMEFRAGS",
+   "sub": "PROTECTOR OF THE TOMB",
+   "t": 80.25,
+   "dur": 0.96,
+   "y": 0.7,
+   "size": 110,
+   "sub_size": 50,
+   "sub_color": [
+    255,
+    200,
+    90
+   ]
+  }
+ ],
+ "title": {
+  "text": "MORTIS",
+  "sub": "JOINED THE NULL",
+  "dur": 1.9,
+  "size": 150,
+  "color": [
+   255,
+   90,
+   90
+  ]
+ },
+ "intro": [
+  {
+   "clip": "../work/clips/f_015.mp4",
+   "start": 0.0,
+   "dur": 1.75,
+   "black": true
+  },
+  {
+   "clip": "../work/clips/f_11940.mp4",
+   "start": 18.4,
+   "dur": 2.8,
+   "mode": "tall",
+   "zoom": 1.25,
+   "focus": [
+    0.55,
+    0.42
+   ],
+   "speed": 0.45,
+   "fade_in": 0.15,
+   "push": 0.1
+  },
+  {
+   "clip": "../work/clips/f_000.mp4",
+   "start": 0.0,
+   "dur": 4.35,
+   "mode": "tall",
+   "speed": 0.8,
+   "push": 0.08
+  },
+  {
+   "clip": "../work/clips/f_000.mp4",
+   "start": 5.0,
+   "dur": 4.1,
+   "mode": "tall",
+   "speed": 0.7,
+   "push": 0.08
+  },
+  {
+   "clip": "../work/clips/f_000.mp4",
+   "start": 8.1,
+   "dur": 1.6,
+   "mode": "tall",
+   "speed": 0.8,
+   "push": 0.1
+  },
+  {
+   "clip": "../work/clips/f_000.mp4",
+   "start": 10.0,
+   "dur": 2.6,
+   "mode": "tall",
+   "speed": 0.55,
+   "push": 0.08
+  },
+  {
+   "clip": "../work/clips/f_000.mp4",
+   "start": 11.5,
+   "dur": 4.1,
+   "mode": "tall",
+   "speed": 0.7,
+   "push": 0.1
+  },
+  {
+   "clip": "../work/clips/f_015.mp4",
+   "start": 0.0,
+   "dur": 4.35,
+   "mode": "tall",
+   "speed": 0.85,
+   "push": 0.1
+  },
+  {
+   "clip": "../work/clips/f_058.mp4",
+   "start": 2.0,
+   "dur": 2.35,
+   "mode": "tall",
+   "speed": 0.8,
+   "zoom": 1.12,
+   "focus": [
+    0.5,
+    0.4
+   ]
+  },
+  {
+   "clip": "../work/clips/f_1518.mp4",
+   "start": 9.2,
+   "dur": 3.6,
+   "mode": "tall",
+   "speed": 0.6,
+   "push": 0.16
+  },
+  {
+   "clip": "../work/clips/f_015.mp4",
+   "start": 12.6,
+   "dur": 2.7,
+   "mode": "tall",
+   "speed": 0.8,
+   "push": 0.08
+  },
+  {
+   "clip": "../work/clips/f_015.mp4",
+   "start": 18.0,
+   "dur": 1.5,
+   "mode": "tall",
+   "speed": 0.8
+  },
+  {
+   "clip": "../work/clips/f_050.mp4",
+   "start": 2.4,
+   "dur": 3.3,
+   "mode": "tall",
+   "speed": 0.6,
+   "push": 0.12
+  },
+  {
+   "clip": "../work/clips/f_015.mp4",
+   "start": 28.35,
+   "dur": 2.9,
+   "mode": "tall",
+   "speed": 0.55,
+   "focus": [
+    0.5,
+    0.35
+   ]
+  },
+  {
+   "clip": "../work/clips/f_015.mp4",
+   "start": 33.0,
+   "dur": 2.9,
+   "mode": "full",
+   "speed": 0.8,
+   "focus": [
+    0.5,
+    0.6
+   ]
+  },
+  {
+   "clip": "../work/clips/f_10980.mp4",
+   "start": 4.0,
+   "dur": 3.5,
+   "mode": "tall",
+   "speed": 0.8,
+   "zoom": 1.3,
+   "focus": [
+    0.55,
+    0.4
+   ]
+  },
+  {
+   "clip": "../work/clips/f_050.mp4",
+   "start": 8.0,
+   "dur": 3.1,
+   "mode": "tall",
+   "speed": 0.6,
+   "focus": [
+    0.27,
+    0.5
+   ],
+   "fade_in": 0.4
+  },
+  {
+   "clip": "../work/clips/f_050.mp4",
+   "start": 6.0,
+   "dur": 2.1,
+   "mode": "tall",
+   "speed": 0.6,
+   "push": 0.1
+  },
+  {
+   "clip": "../work/clips/f_11940.mp4",
+   "start": 20.0,
+   "dur": 1.8,
+   "mode": "tall",
+   "zoom": 1.15,
+   "focus": [
+    0.55,
+    0.5
+   ],
+   "speed": 0.5
+  },
+  {
+   "clip": "../work/clips/f_10980.mp4",
+   "start": 13.0,
+   "dur": 1.9,
+   "mode": "tall",
+   "zoom": 1.25,
+   "focus": [
+    0.55,
+    0.45
+   ],
+   "speed": 0.6
+  },
+  {
+   "clip": "../work/clips/f_11940.mp4",
+   "start": 23.3,
+   "dur": 3.1,
+   "mode": "tall",
+   "zoom": 1.2,
+   "focus": [
+    0.55,
+    0.45
+   ],
+   "speed": 0.5
+  },
+  {
+   "clip": "../work/clips/f_12250.mp4",
+   "start": 4.7,
+   "dur": 2.1,
+   "mode": "tall",
+   "zoom": 1.3,
+   "focus": [
+    0.55,
+    0.45
+   ]
+  },
+  {
+   "clip": "../work/clips/f_12250.mp4",
+   "start": 8.6,
+   "mode": "tall",
+   "zoom": 1.3,
+   "focus": [
+    0.55,
+    0.45
+   ],
+   "fade_out": 0.55
+  }
+ ],
+ "shots": [
+  {
+   "clip": "../work/clips/f_015.mp4",
+   "start": 9.6,
+   "beats": 4,
+   "mode": "full",
+   "ramp": false,
+   "speed": 0.6,
+   "push": 0.12
+  },
+  {
+   "clip": "../work/clips/f_12250.mp4",
+   "start": 9.0,
+   "beats": 2,
+   "mode": "full",
+   "zoom": 1.3,
+   "focus": [
+    0.55,
+    0.45
+   ]
+  },
+  {
+   "clip": "../work/clips/f_000.mp4",
+   "start": 5.0,
+   "beats": 2
+  },
+  {
+   "clip": "../work/clips/f_10980.mp4",
+   "start": 13.0,
+   "beats": 2,
+   "zoom": 1.25,
+   "focus": [
+    0.55,
+    0.45
+   ]
+  },
+  {
+   "clip": "../work/clips/f_015.mp4",
+   "start": 28.4,
+   "beats": 2,
+   "mode": "tall",
+   "focus": [
+    0.5,
+    0.35
+   ]
+  },
+  {
+   "clip": "../work/clips/f_11940.mp4",
+   "start": 21.3,
+   "beats": 2,
+   "mode": "full",
+   "zoom": 1.3,
+   "focus": [
+    0.55,
+    0.42
+   ]
+  },
+  {
+   "clip": "../work/clips/f_050.mp4",
+   "start": 6.0,
+   "beats": 2,
+   "mode": "full"
+  },
+  {
+   "clip": "../work/clips/f_10980.mp4",
+   "start": 0.5,
+   "beats": 2,
+   "zoom": 1.2,
+   "focus": [
+    0.55,
+    0.4
+   ]
+  },
+  {
+   "clip": "../work/clips/f_015.mp4",
+   "start": 12.6,
+   "beats": 2
+  },
+  {
+   "clip": "../work/clips/f_11940.mp4",
+   "start": 23.4,
+   "beats": 2,
+   "mode": "full",
+   "zoom": 1.3,
+   "focus": [
+    0.55,
+    0.42
+   ]
+  },
+  {
+   "clip": "../work/clips/f_000.mp4",
+   "start": 1.5,
+   "beats": 2
+  },
+  {
+   "clip": "../work/clips/f_015.mp4",
+   "start": 33.0,
+   "beats": 2,
+   "mode": "full",
+   "focus": [
+    0.5,
+    0.6
+   ]
+  },
+  {
+   "clip": "../work/clips/f_12250.mp4",
+   "start": 10.4,
+   "beats": 2,
+   "mode": "full",
+   "zoom": 1.3,
+   "focus": [
+    0.55,
+    0.45
+   ]
+  },
+  {
+   "clip": "../work/clips/f_152.mp4",
+   "start": 8.0,
+   "beats": 2,
+   "zoom": 1.25,
+   "focus": [
+    0.5,
+    0.3
+   ]
+  },
+  {
+   "clip": "../work/clips/f_050.mp4",
+   "start": 8.0,
+   "beats": 2,
+   "mode": "full",
+   "ramp": false,
+   "speed": 0.6,
+   "focus": [
+    0.27,
+    0.5
+   ]
+  }
+ ],
+ "flash_on_shots": [
+  24,
+  28,
+  32,
+  35
+ ],
+ "out": "../out/03_tomb_story.mp4"
+}

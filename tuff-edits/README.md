@@ -58,6 +58,36 @@ A small engine for vertical (1080x1920) "aura" / hype edits of Minecraft SMP foo
 | `title` | `{text, sub, dur, size}` |
 | `flash_on_shots` | indices into the full shot list, intro shots included |
 
+## Story edits (60–90 s)
+
+A story edit uses a long intro instead of a 5-second hook. `recipes/03_build.py` builds one from Python, because a story recipe has dozens of voice lines and captions.
+
+It runs in four parts:
+
+1. **Cold open:** a single shocking line over a black screen.
+2. **Act 1 (lore):** the narration over the creator's own cinematic shots, with a choir/orchestral music bed under it.
+3. **Act 2 (tension):** the dialogue, while the phonk intro builds, then a moment of silence.
+4. **Act 3 (the drop):** a fast montage and an end card.
+
+### Extra recipe keys
+
+| Key | What it does |
+|---|---|
+| `beds` | `[{file, at, offset, dur, level, fade_in, fade_out}]` adds extra music under the story. |
+| `duck_under_voice` | From 0 to 1. The music dips while someone speaks. |
+| `music_curve` | `[[t, gain], ...]` sets the volume of the main track before the drop, e.g. for the build-up and the silence before the drop. |
+| `music_offset` < 0 | The main track starts that many seconds into the edit. |
+| `sfx` | `[{type: boom, riser or whoosh, t, volume, dur}]` adds synthesized effects. |
+| `flashes` | `[t, ...]` adds white flashes at output times. |
+| `cards` | `[{text, sub, t, dur, y, size}]` adds title cards at any time. |
+| `bg` | Per shot or global. Set to `"black"` for a cinema letterbox instead of the blurred fill. |
+| `fade_in`, `fade_out` | Per shot: fade from or to black. |
+| `black: true` | Per shot: an empty black frame, e.g. for a cold open. |
+| `tilt` | Per shot: the amount of rotation on the cut. |
+| `style: "sub"` | Per caption, or `caption_style` globally: calm subtitles with no pop. Their size is set by `sub_size`. |
+
+`tools/words2captions.py` turns word timings from a transcript (vidIQ `transcribe_media`) into caption chunks. The word timings live in `recipes/words/`.
+
 ## Needs
 
 `ffmpeg` and Python 3 with `numpy`, `opencv-python` and `Pillow`.
