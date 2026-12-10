@@ -455,3 +455,75 @@ compounds subscriber loyalty over time.
   съдържание е насочена точно към това.
 - Свързването на Claude с OpenArt чрез custom connector е полезна част за генериране на
   изображения и видео. Не съм проверявал дали адресът `mcp.openart.ai/mcp` работи.
+
+---
+
+## 6. Бърза монетизация с дълги „sleep lore" видеа + produce.so
+
+- **Линк:** https://www.instagram.com/reel/DgYjY0hy99P/
+- **Записано на:** 2026-12-10
+- **Език:** английски
+- **Дължина:** ~61 сек
+- **Тема:** как авторът монетизира YouTube канали бързо с много дълги видеа и AI софтуер
+
+### Методът (както е описан)
+
+1. **Формат:** много дълги видеа за заспиване — напр. `4 Hours of Gravity Falls Lore To Fall
+   Asleep To` (пример: канал **PineHat**, @PineHat, ~11.6k абонати). Видеата са с анимация и
+   motion design.
+2. **Защо работи според него:** изискванията за монетизация са **4,000 часа гледане +
+   1,000 абонати**. При толкова дълги видеа часовете се събират много преди абонатите.
+3. **Абонатите:** след 4,000 часа и стабилни гледания той **купува („ботва") абонатите** от
+   SMM панел (на екрана: **smmflare.com**) и кандидатства за монетизация. Твърди, че никога
+   не е бил отказан.
+4. **Производство:** със собствения си софтуер **produce.so** — готови редактирани видеа с
+   motion design, ElevenLabs гласове (v4), Niche Finder, thumbnails, идеи за видеа.
+
+### Числата на екрана (в австралийски долари)
+
+- RPM: **A$24.29** на 1,000 гледания
+- 90 дни: **A$21,670.47** приблизителен приход, 892.4k гледания
+- 28 дни: **A$6,083.83**
+- Дневни пикове: A$382.65, A$239.11, A$240.03
+
+Текст на екрана: `getting monetised is easy as fk 😅🇦🇺`, накрая
+`comment CREATE for software access 👇`.
+
+### Транскрипт (оригинал)
+
+> Okay, this is how I get monetised quick as fuck on YouTube. And I don't know why more
+> people don't talk about how easy this really is.
+>
+> Okay, so this is the style of content that I post. Four hours of a specific TV show to
+> fall asleep to. And as you guys know, the requirements are 4,000 watch hours and 1,000
+> subscribers. What people don't realise is, because I make videos that are so long, I hit
+> the watch hour requirement way before the subscribers.
+>
+> And you can see here, I'm paid $24 per thousand views, so waiting for those subs would be
+> unrealistic. I mean, I'd literally be losing thousands of dollars.
+>
+> And what nobody talks about is you can literally just bot the subscribers. I know it
+> sounds crazy, why the fuck would you bot subs? You can bot subs because it doesn't affect
+> the views or the geography in which your videos are shown to. What we do is, once we hit
+> 4,000 watch hours and we have consistent views coming in, we just bot the subscribers and
+> then apply for monetisation. And we've never not been approved on any channel that we've
+> done this on.
+>
+> Not to mention, I have my own software that creates the fully edited videos for me, fully
+> motion-designed. And then it also gives me free ElevenLabs, the entire voice generator,
+> niche finding, thumbnails, video ideation, everything.
+>
+> If you guys want access to this software and my YouTube playbook, comment the word
+> 'CREATE', I'll send them both.
+
+### Мои бележки (не са от видеото)
+
+- ⚠️ **Купуването на абонати е изрично забранено от YouTube** (политиката срещу фалшиви
+  ангажименти). Последствията могат да са изтриване на абонати, отказ или спиране на
+  монетизацията, дори закриване на канала. Това, че при него „минава", не значи, че е
+  безопасно. Не препоръчвам тази стъпка.
+- Полезната част е **идеята за формата**: дълги видеа за заспиване по популярен сериал
+  събират часове гледане бързо и могат да имат висок RPM. Внимавай с авторските права,
+  ако ползваш кадри или персонажи от сериала.
+- Видеото всъщност рекламира собствения му софтуер (**produce.so**). Не съм проверявал
+  нито софтуера, нито числата.
