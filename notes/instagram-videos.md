@@ -714,3 +714,71 @@ AI се ползва само там, където трябва решение. 
 - **Не съм търсил и проверявал репото.** 50.6k звезди за „ранна алфа" с дата от вчера е
   подозрително много. Преди да инсталираш плъгин от непознат линк, прегледай кода —
   плъгините за Claude Code могат да изпълняват команди на компютъра ти.
+
+---
+
+## 10. Amazon KDP — AI книжки за оцветяване („$140,000 от една книга")
+
+- **Линк:** https://www.instagram.com/reel/Dgvg2uIBuOU/
+- **Записано на:** 2026-12-10
+- **Език:** английски
+- **Дължина:** ~55 сек
+- **Hook (текст на екрана):** `How to be a millionaire in 2027 cheat code` /
+  `potentially make 140,000 USD/month`. На глас: „Ще изтрия видеото след 12 часа".
+
+### Стъпките (както са във видеото)
+
+1. **Проучване в Amazon:** гледаш най-продаваните книжки за оцветяване. Пример: *Cozy Friends*
+   от Coco Wyo — $12, 4.7★ (12,540 отзива). Авторът смята $12 × 12,000 = $144,000.
+2. Правиш **скрийншот** на страницата като образец.
+3. Отиваш на **teamily.ai** („безплатния генератор, който ползвам"), даваш скрийншота и промпта:
+   ```text
+   Create a premium 15 page colouring book 8.5x11 inches with chibi style cute baby
+   animals making food, shopping, reading books, eating healthy food, riding bikes, on the
+   playground etc. Make sure that the designs are not too complex and suitable for
+   children 3-8. Also make sure there is a black border on every page, exactly the same
+   width and location. Also make a cover page that is suitable for the colouring book.
+   ```
+4. Изчистваш изображенията в **Canva** и експортираш като **PDF Print**.
+5. Качваш в **Amazon KDP** като paperback. Amazon печата и доставя.
+6. Рекламираш безплатно в **Pinterest**.
+7. CTA: коментар „coloring book" за целия процес.
+
+### Твърденията на автора
+
+- На 22 години е, изкарва „$120" от вкъщи (вероятно на час) и преди е чистил тоалетни в
+  McDonald's. На телефона показва баланс $18,812.83.
+- „Не е Amazon FBA, не е дропшипинг, не продавам курс."
+
+### Транскрипт (оригинал)
+
+> I'm gonna delete this video in 12 hours because you guys do what I say, you're gonna make a
+> lot of money. I'm literally 22 years old, I make $120 strictly from home, and I used to
+> clean toilets at McDonald's. And this is not Amazon FBA, this is not dropshipping, I'm not
+> trying to sell you some course. I literally just want to show you what I do for free.
+>
+> So I'm gonna put you onto the best and easiest side hustle in 2027, and it's called KDP
+> Automation. Now first, you're gonna go to Amazon and look at the coloring books. This one
+> is selling for $12 and it's sold over 12,000 copies. If you do the math, that's over
+> $140,000 off one single book.
+>
+> Screenshot the page as a reference, then go to teamily.ai. It's the free generator I use,
+> and put in the screenshot and this exact prompt: let it cook, and you'll get some images
+> just like these.
+>
+> Now clean it up on Canva and export the whole thing as a PDF file, and upload it to Amazon
+> KDP as a paperback. It handles all the printing and shipping for you. Now make sure you
+> market the crap out of it on Pinterest free. If you're still struggling, just comment
+> 'coloring book' and I'll send you my exact workflow.
+
+### Мои бележки (не са от видеото)
+
+- **Сметката е грешна.** 12,540 са **отзиви**, не продажби. Освен това $12 е цената на
+  корицата, а не печалбата. При KDP авторът получава около 60% от цената минус разхода за
+  печат — за книжка за оцветяване това са няколко долара на брой. И „$140,000 от една книга"
+  не е „$140,000 на месец", както пише на екрана.
+- Amazon изисква да **декларираш AI съдържание** при качване в KDP. Пазарът на книжки за
+  оцветяване е пренаситен с AI книжки, затова за продажби трябва нещо отличаващо се.
+- Не копирай персонажите или стила на конкретна успешна книга (Coco Wyo е известна марка).
+  Използвай я само като ориентир за формат и тема.
+- „Ще изтрия видеото след 12 часа" е стандартен трик за спешност. teamily.ai не е проверен.
