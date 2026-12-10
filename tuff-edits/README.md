@@ -73,7 +73,7 @@ It runs in four parts:
 
 | Key | What it does |
 |---|---|
-| `beds` | `[{file, at, offset, dur, level, fade_in, fade_out}]` adds extra music under the story. |
+| `beds` | `[{file, at, offset, dur, level, fade_in, fade_out, lowpass}]` adds extra music under the story. `lowpass` (Hz) muffles it, e.g. under a cold open that opens up at the title. |
 | `duck_under_voice` | From 0 to 1. The music dips while someone speaks. `duck_window` and `duck_smooth` (seconds) set how slowly it dips and comes back. |
 | `music_curve` | `[[t, gain], ...]` sets the volume of the main track before the drop, e.g. for the build-up and the silence before the drop. |
 | `music_offset` < 0 | The main track starts that many seconds into the edit. |

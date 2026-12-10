@@ -51,11 +51,11 @@ def probe(path):
     return int(s["width"]), int(s["height"]), float(num) / float(den), float(j["format"]["duration"])
 
 
-def load_audio(path, start=0.0, dur=None):
+def load_audio(path, start=0.0, dur=None, af=None):
     cmd = ["ffmpeg", "-v", "error", "-ss", f"{max(0.0, start):.3f}"]
     if dur is not None:
         cmd += ["-t", f"{dur:.3f}"]
-    cmd += ["-i", path, "-vn", "-f", "f32le", "-ac", "2", "-ar", str(SR), "-"]
+    cmd += ["-i", path, "-vn"] + (["-af", af] if af else []) + ["-f", "f32le", "-ac", "2", "-ar", str(SR), "-"]
     try:
         raw = subprocess.check_output(cmd)
     except subprocess.CalledProcessError:
@@ -554,9 +554,10 @@ def render(recipe_path, preview=False, audio_only=False):
         ts = np.arange(nd) / SR
         env[:nd] = np.interp(ts, [p[0] for p in curve], [p[1] for p in curve])
     music_bus = mus * env[:, None] * recipe.get("music_volume", 1.0)
-    for b in recipe.get("beds", []):  # extra music under the story: {file, at, offset, dur, level, fade_in, fade_out}
+    for b in recipe.get("beds", []):  # extra music under the story: {file, at, offset, dur, level, fade_in, fade_out, lowpass}
         dur = b.get("dur", total - b.get("at", 0.0))
-        seg = load_audio(P(b["file"]), b.get("offset", 0.0), dur)
+        lp = b.get("lowpass")  # Hz: a muffled, "behind the wall" version of the bed
+        seg = load_audio(P(b["file"]), b.get("offset", 0.0), dur, f"lowpass=f={lp},lowpass=f={lp}" if lp else None)
         seg *= b.get("level", 0.08) / rms(seg)
         fi, fo = int(b.get("fade_in", 0.5) * SR), int(b.get("fade_out", 1.0) * SR)
         if fi:

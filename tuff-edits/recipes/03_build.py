@@ -272,7 +272,9 @@ recipe = {
     "music_level": 0.30,
     # the phonk's quiet intro takes over from the requiem and builds until the silence before the drop
     "music_curve": [[0, 0.0], [52.20, 0.0], [52.8, 1.0], [62.0, 1.4], [64.9, 1.6], [65.2, 0.0], [DROP, 0.0]],
-    "beds": [{"file": "../work/music/requiem.mp3", "at": 4.55, "offset": 0.0, "dur": 48.0,
+    "beds": [{"file": "../work/music/requiem.mp3", "at": 0.0, "offset": 10.0, "dur": 4.85,   # cold open: the requiem,
+              "level": 0.08, "fade_in": 0.5, "fade_out": 0.35, "lowpass": 900},             # muffled, opens up at the title
+             {"file": "../work/music/requiem.mp3", "at": 4.55, "offset": 0.0, "dur": 48.0,
               "level": 0.10, "fade_in": 0.2, "fade_out": 0.8}],   # runs until the phonk takes over
     "duck_under_voice": 0.45,
     "duck_window": 0.5,

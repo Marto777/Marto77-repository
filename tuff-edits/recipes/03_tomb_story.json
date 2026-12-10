@@ -37,6 +37,16 @@
  "beds": [
   {
    "file": "../work/music/requiem.mp3",
+   "at": 0.0,
+   "offset": 10.0,
+   "dur": 4.85,
+   "level": 0.08,
+   "fade_in": 0.5,
+   "fade_out": 0.35,
+   "lowpass": 900
+  },
+  {
+   "file": "../work/music/requiem.mp3",
    "at": 4.55,
    "offset": 0.0,
    "dur": 48.0,
