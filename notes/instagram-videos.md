@@ -338,7 +338,7 @@ compounds subscriber loyalty over time.
 #### Слайдове 11–13
 Не са изтеглени — допиши ги ръчно.
 
-### Препоръчителен ред на използване
+### Предложен ред на използване (моя бележка, не е от публикацията)
 
 1 Niche Score → 2 Competitor DNA → 8 Channel Identity → 7 30 Day Planner →
 за всяко видео: 3 Title → 6 Thumbnail → 4 Hook → 5 Script.
