@@ -615,3 +615,58 @@ AI се ползва само там, където трябва решение. 
   възнаграждение за гледания, а не на комисиона от продажби в TikTok Shop. Не са проверени.
 - AI снимки на хора с продукт трябва да се **отбелязват като AI съдържание** в TikTok.
   Подвеждащо представяне на продукт може да наруши правилата на TikTok Shop.
+
+---
+
+## 8. YouTube Kids + AI „= $10,000/месец" (Claude + Higgsfield)
+
+- **Линк:** https://www.instagram.com/reel/DgbrTm6hvfk/
+- **Записано на:** 2026-12-10
+- **Език:** английски
+- **Дължина:** ~48 сек
+- **Формат:** авторът играе „пещерен човек" и говори на единични думи
+- **Текст на екрана:** `YouTube Kids + Ai = $10,000/month 💸💸 (explained by a caveman)`
+
+### Стъпките
+
+1. В Claude: **Customize → Connectors → Add custom connector**
+   (във видеото: Plugins → Connectors).
+   - Name: `Higgsfield`
+   - MCP server URL: `https://higgsfield.ai/mcp`
+   - Натискаш Continue и следваш стъпките.
+2. Отиваш в YouTube и намираш популярен детски канал. Във видеото: *NuNu TV Nursery Rhymes*.
+3. Правиш скрийншот на thumbnail на успешно видео.
+4. Връщаш се в Claude, поставяш скрийншота и промпта:
+   ```text
+   Use Higgsfield to turn this thumbnail into a short, high-energy animated video in the
+   same colorful style. Keep the characters, colors, and scene consistent with the
+   original image. Add simple, smooth motion (bouncing, blinking, moving objects) that
+   feels natural for a kids' YouTube Short. Bright, fun, loopable, no watermarks or text
+   from the original channel.
+   ```
+5. Higgsfield прави анимацията. Във видеото: 3D момиченце с жълт гащеризон танцува сред
+   балончета и пеперуди.
+6. Публикуваш като YouTube Short. „Print money. Easy. Even caveman can do it."
+
+### Транскрипт (оригинал)
+
+> Claude. Go to Claude. Plugins, click plugins. Go to connectors, add custom connector.
+> Name: Higgsfield. Paste link. Follow steps. New tab. Open new tab. YouTube. Go YouTube,
+> find popular kids channel. Screenshot. Screenshot. Go back: Claude. Paste screenshot.
+> Paste prompt. Higgsfield make kids YouTube Short. You post YouTube Short, print money.
+> Easy. Even caveman can do it.
+
+### Мои бележки (не са от видеото)
+
+- ⚠️ **Методът копира чуждо съдържание.** Промптът казва изрично да се запазят персонажите и
+  сцената от thumbnail-а на друг канал и да се махне неговият текст и воден знак. Това е
+  копиране на чужди персонажи и може да доведе до сваляне на видеата за авторски права и
+  наказания за канала. Ако ползваш идеята, прави **свои персонажи** и ползвай чуждите
+  thumbnails само за вдъхновение за стил и теми.
+- **Детското съдържание носи по-малко пари, отколкото звучи.** Видеата, маркирани като
+  „made for kids", нямат персонализирани реклами и коментари, затова приходът на гледане
+  обикновено е по-нисък. YouTube също така ограничава масовото, нискокачествено AI
+  съдържание. Сумата от $10,000/месец е само заглавие — във видеото няма никакво
+  доказателство.
+- Твоят сегашен Higgsfield connector в Claude е **само за четене** и не може да генерира.
+  За генериране трябва пълният Higgsfield connector: https://higgsfield.ai/mcp?tab=claude
