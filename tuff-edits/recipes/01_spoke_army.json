@@ -1,0 +1,49 @@
+{
+  "name": "Spoke - fraction of my army",
+  "source": "Wemmbu - I Explored Beyond the Minecraft Nether (youtube.com/watch?v=rRcSULCJcAI)",
+  "music": "../work/music/phonk_a.mp3",
+  "music_offset": 8.65,
+  "drop": 14.25,
+  "intro_music_volume": 0.3,
+  "music_level": 0.22,
+  "out": "../out/01_spoke_army.mp4",
+
+  "intro": [
+    {"clip": "../work/clips/w_020.mp4", "start": 0.2, "dur": 1.0, "mode": "tall", "speed": 0.8},
+    {"clip": "../work/clips/w_020.mp4", "start": 9.6, "mode": "tall", "speed": 0.75, "push": 0.08}
+  ],
+  "voice": [
+    {"clip": "../work/clips/w_705.mp4", "start": 17.80, "dur": 4.35, "at": 1.0, "volume": 1.0}
+  ],
+  "captions": [
+    {"text": "you've only", "t": 1.12, "dur": 0.72},
+    {"text": "banned", "t": 1.84, "dur": 0.50},
+    {"text": "a fraction", "t": 2.34, "dur": 1.32},
+    {"text": "of my", "t": 3.66, "dur": 1.10},
+    {"text": "army!", "t": 4.76, "dur": 0.84, "color": [255, 70, 70], "size": 120}
+  ],
+  "title": {"text": "SPOKE", "sub": "KING OF THE END", "dur": 1.4},
+
+  "beats_per_shot": 2,
+  "shots": [
+    {"clip": "../work/clips/w_020.mp4", "start": 10.0, "beats": 4, "mode": "full", "focus": 0.5},
+    {"clip": "../work/clips/w_020.mp4", "start": 22.0, "beats": 2},
+    {"clip": "../work/clips/w_020.mp4", "start": 26.8, "beats": 4, "mode": "full", "focus": 0.78},
+    {"clip": "../work/clips/w_705.mp4", "start": 30.0, "beats": 2, "focus": 0.62},
+    {"clip": "../work/clips/w_020.mp4", "start": 6.8, "beats": 2},
+    {"clip": "../work/clips/w_020.mp4", "start": 17.0, "beats": 4, "mode": "tall"},
+    {"clip": "../work/clips/w_020.mp4", "start": 24.6, "beats": 2},
+    {"clip": "../work/clips/w_148.mp4", "start": 12.2, "beats": 4, "mode": "full", "focus": 0.5},
+    {"clip": "../work/clips/w_075.mp4", "start": 6.0, "beats": 2, "focus": 0.3},
+    {"clip": "../work/clips/w_075.mp4", "start": 26.0, "beats": 2},
+    {"clip": "../work/clips/w_020.mp4", "start": 14.6, "beats": 2},
+    {"clip": "../work/clips/w_148.mp4", "start": 8.0, "beats": 2},
+    {"clip": "../work/clips/w_020.mp4", "start": 44.6, "beats": 4, "mode": "tall", "focus": 0.6},
+    {"clip": "../work/clips/w_705.mp4", "start": 33.0, "beats": 2, "focus": 0.6},
+    {"clip": "../work/clips/w_705.mp4", "start": 35.0, "beats": 2, "focus": 0.6},
+    {"clip": "../work/clips/w_075.mp4", "start": 10.0, "beats": 2, "focus": 0.55},
+    {"clip": "../work/clips/w_148.mp4", "start": 2.0, "beats": 2},
+    {"clip": "../work/clips/w_020.mp4", "start": 0.0, "beats": 2, "mode": "tall", "speed": 0.8, "ramp": false}
+  ],
+  "flash_on_shots": [5, 8, 11, 14]
+}
