@@ -382,3 +382,76 @@ compounds subscriber loyalty over time.
   монетизацията — отказана, освен ако каналът изрично не плаща за клипове
   (т.нар. clipping програми).
 - Не съм проверявал дали сайтът е надежден.
+
+---
+
+## 5. YouTube Shorts с Claude + OpenArt („$40k на месец")
+
+- **Линк:** https://www.instagram.com/reel/DgwQPkOJmbz/
+- **Записано на:** 2026-12-10
+- **Език:** английски
+- **Дължина:** ~88 сек
+- **Тема:** Claude се свързва с OpenArt чрез MCP connector, прави AI Shorts по трендове и
+  те се качват в YouTube
+
+### Стъпките (както са във видеото)
+
+1. В Claude: **Settings → Customize → Connectors → Add custom connector**
+   (във видеото: Plugins → Add custom connector).
+2. Отиди на **openart.ai/claude** и копирай линка за connector-а:
+   - Name: `openart`
+   - URL: `https://mcp.openart.ai/mcp`
+3. Постави го в Claude.
+4. Намери трендова тема в YouTube Shorts. Във видеото: **GTA 6** и **Roblox**
+   (показани са Shorts с 9.8M, 15M и 10M гледания).
+5. Направи скрийншот на YouTube страницата с тези видеа и го дай на Claude с промпта:
+   ```text
+   using openart make me a "in this town" roblox short
+   ```
+6. Свали готовото видео и го качвай многократно в YouTube Shorts.
+
+### Твърденията на автора
+
+- Изкарва **$40,000 на месец**, а преди е бил чистач.
+- На екрана: банково приложение със спестявания **$255,046.57** и YouTube Studio с
+  приблизителен приход **$15,967.88**.
+- Цитира, че „YouTube плаща $1,250–4,000 на 1 милион гледания (медиана ~$2,300)".
+- Hook: `leaking the cheat code to become a millionaire in 2027`
+- CTA: коментар **„GUIDE"** за безплатно ръководство.
+
+### Транскрипт (оригинал)
+
+> I've been making $40,000 a month for the past few months now. And if you're seeing this
+> video, you're gonna be the first millionaire in your family. Like it feels insane, bro. I
+> used to be a janitor. So, how do I know you're gonna be the first in your family? Well,
+> number one, you haven't skipped this video yet, and two, Instagram doesn't just recommend
+> these kind of videos to anybody. So I'm gonna show you a step-by-step on how I do it, and I
+> don't want anything from you, I just want you to listen for free.
+>
+> So the first thing you're gonna do is go to Claude, click Plugins, and add Custom
+> Connector. Then you wanna go to openart.ai/claude. There's gonna be a link there that
+> you're gonna wanna copy and then put back into Claude. Now you can get Claude to do pretty
+> much anything for you.
+>
+> And you obviously want to capitalize on what's trending right now, so currently there's
+> GTA 6 and Roblox. So for example, if you look at these channels, they get millions of
+> views. And if you didn't know, YouTube pays bank per million views. So now just screenshot
+> the YouTube page and type in this exact prompt, and it'll make you something like this.
+> Now all you have to do is just post it a bunch of times on YouTube and see all those views
+> come in.
+>
+> If you're still a little bit confused, I do have a free step-by-step. So if you want it,
+> comment GUIDE and I'll send it over to you.
+
+### Мои бележки (не са от видеото)
+
+- **Цифрата $1,250–4,000 на милион гледания е за дълги видеа, не за Shorts.** Shorts
+  обикновено носят много по-малко, от порядъка на няколко десетки долара на милион
+  гледания. Shorts с 10M гледания едва ли носят по $20k+.
+- Скрийншотите на банкова сметка и приходи не доказват, че парите са дошли от този метод.
+  Реалната цел на видеото е да събере коментари „GUIDE".
+- Ако качваш едно и също или масово правено AI съдържание „много пъти", рискуваш
+  YouTube да откаже монетизацията. Политиката срещу повторно използвано и неавтентично
+  съдържание е насочена точно към това.
+- Самата стъпка с connector-а (Claude + OpenArt MCP) е реална и полезна за генериране на
+  изображения и видео. Не съм проверявал дали адресът `mcp.openart.ai/mcp` работи.
