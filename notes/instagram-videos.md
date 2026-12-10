@@ -1,4 +1,4 @@
-# Запазени видеа от Instagram
+# Запазени видеа и публикации от Instagram
 
 Записано на 2026-12-04. Съдържанието е извлечено автоматично от самите видеа
 (говор + текст на екрана). Имената на инструментите и твърденията са такива,
@@ -117,3 +117,228 @@
 `physics-sim`, `procedural-modeling`, `scene-assembly`, `set-dressing`,
 `asset-optimization`, `usd-pipeline`, `collision-proxy`, `export-pipeline`,
 `unity-export`, `unreal-export`, `godot-export`, `qa-review`
+
+---
+
+## 3. Claude промптове за YouTube канал от нулата (карусел, @razvanpb)
+
+- **Линк:** https://www.instagram.com/p/DggIApXkayU/
+- **Записано на:** 2026-12-10
+- **Автор:** Razvan Paraschiv (@razvanpb)
+- **Формат:** карусел със снимки (13 слайда), английски
+- **Тема:** промптове за Claude, с които се води „faceless" YouTube канал
+
+> ⚠️ Успях да изтегля само **слайдове 1–10 от 13**. Слайдове 11–13 (вероятно промптове 9+
+> и призив за действие) липсват — трябва да се допишат ръчно.
+
+### Твърдението на автора (слайдове 1–2)
+
+- „Claude can turn a brand new YouTube channel into a 6-figure business from scratch if you know what to ask it."
+- Faceless канал от $0 до **$32k приходи за под 6 месеца**, „handled mostly by Claude".
+- На скрийншота: 5.6M гледания, 397.4K часа гледане, +30.9K абонати, $32,088.90 приходи
+  (юни – ноември 2026).
+- CTA: коментар „TOOLS" за списъка с промптове.
+- Числата са от публикацията — не са проверени.
+
+### Промптовете (дословно)
+
+Сложи своите данни на мястото на `[...]`.
+
+#### Промпт 1 — Niche Score
+Оценява идея за ниша по RPM, конкуренция и идеи, преди да започнеш.
+
+```text
+I want to start a faceless YouTube channel in the niche: [NICHE]. Before I invest any
+time or money, score how worth pursuing it really is.
+
+Rate it on 5 factors, 1 to 10, with a short reason for each:
+
+1. Monetization ceiling: CPM range, sponsor categories, affiliate potential.
+2. Audience size & search demand: is there enough steady volume for 2 to 3 videos a
+   week?
+3. Competition: are the top channels beatable or locked in?
+4. Longevity: evergreen or trend dependent?
+5. Production difficulty for a solo faceless creator.
+
+Then give me a total out of 50, a one line verdict on whether to enter, the single
+biggest risk of building here, and one underserved angle a new channel could
+realistically own within 6 months of consistent posting.
+```
+
+#### Промпт 2 — Competitor DNA
+Разглобява формулата на топ канал, за да направиш по-добра версия.
+
+```text
+Analyze this YouTube channel: [CHANNEL NAME / URL]
+
+Reverse engineer exactly why it works so I can build a sharper competitor. Be
+specific, not surface level.
+
+Content format: average video length, the structure from open to close, pacing, and
+whether production stays consistent or varies.
+
+Title formula: study the top 10 videos by views and find the exact repeating pattern.
+What emotional trigger, what format, and what words keep showing up.
+
+Thumbnail strategy: color palette, faces vs objects, text overlay style, the dominant
+emotion, and how consistent the visual brand is.
+
+Finish by naming one clear content gap: a topic, angle, or format this audience wants
+but is not getting. That gap is my entry point. Deliver it all as a structured
+channel DNA report.
+```
+
+#### Промпт 3 — Title Generator
+10 заглавия с висок CTR по доказани ъгли.
+
+```text
+Write 10 YouTube titles for this concept: [VIDEO CONCEPT]
+
+Engineer every title purely for click through rate, using this mix:
+
+- 2+ curiosity gap titles that withhold one critical detail
+- 3+ number based list titles
+- 2+ high stakes titles where something big is lost or at risk
+- 1+ story title built around a specific person or event
+- 1+ contrast title that sets up an outcome the viewer would not expect
+
+Rules: every title must be fully deliverable, 6 to 12 words, and at least 3 must open
+with a number.
+
+Then pick the single strongest title, explain in one sentence why it wins on CTR, and
+describe the thumbnail that pairs with it in 2 to 3 sentences.
+```
+
+#### Промпт 4 — Hook Script Builder
+Първите 60 секунди от сценария, за максимално задържане.
+
+```text
+Write the first 60 seconds of a voiceover script for a YouTube video titled: [TITLE]
+
+Engineer the hook to hold viewers through the first minute, where most drop off
+happens. Follow this exactly:
+
+0 to 5s: open with the single most extreme or counterintuitive fact in the video. It
+must match the thumbnail exactly, with zero disconnect between click and content. No
+greeting, no intro, no music cue.
+
+5 to 20s: escalate with a specific detail, number, or story beat that deepens
+investment and makes leaving feel like a loss.
+
+20 to 40s: tease the full payoff. Tell them exactly what they will discover by
+staying. Be specific, because vague promises lose people here.
+
+40 to 60s: plant a second hook. Drop a contradiction or open question that resets
+curiosity and makes stopping feel uncomfortable.
+
+Write clean, direct voiceover narration where every sentence pulls into the next.
+```
+
+#### Промпт 5 — Script Ghostwriter
+Пълен voiceover сценарий, изграден за задържане.
+
+```text
+Write a complete voiceover script for a YouTube video titled: [TITLE]
+
+Build it across 4 phases. Do not deviate, and do not pad any phase beyond what the
+content needs.
+
+Phase 1, hook (first 60 seconds): open with the most surprising fact, match the
+thumbnail within 5 seconds, and make leaving feel costly.
+
+Phase 2, setup (minutes 1 to 3): establish the context. Who is involved, what the
+stakes are, and why it matters to someone who knew nothing before clicking. Build
+enough grounding that they genuinely care what happens next.
+
+Phase 3, core (minutes 3 to 9): escalate in stages. Include at least one reframe or
+twist at the midpoint that changes how they understand everything so far. End each
+segment on a mini hook into the next.
+
+Phase 4, payoff (final 2 minutes): resolve the central tension, then close on one
+unexpected fact or perspective shift that makes the video feel complete. No generic
+summary, no call to action dressed up as a conclusion.
+```
+
+#### Промпт 6 — Thumbnail Brief
+Точно задание за thumbnail, по което дизайнер може да работи.
+
+```text
+Create a complete thumbnail design brief for a YouTube video titled: [TITLE]
+
+Cover every element a designer needs:
+
+Background: the recommended environment (solid color, blurred scene, graphic
+treatment, or image type) and why it serves the click.
+
+Foreground: the primary subject, its placement and scale, and how it creates tension
+against the background.
+
+Text overlay: the exact words (4 words max), the font weight and placement, and why
+that phrasing earns the click.
+
+Emotion: the single dominant emotion it must trigger at a glance, and one line on how
+the design achieves it. Pick from curiosity, shock, nostalgia, desire, fear, or
+disbelief.
+
+Color palette: 2 to 3 colors with hex codes, each labeled dominant or accent, with
+enough contrast to stand out in a busy feed.
+
+CTR risk: one common mistake that quietly kills click through rate on this type of
+thumbnail, and why it fails.
+
+A/B variants: 2 alternative versions, each testing one hypothesis about what drives
+the click.
+```
+
+#### Промпт 7 — 30 Day Upload Planner
+Стратегически календар за първия месец на нов канал.
+
+```text
+Create a full 30 day upload calendar for a brand new faceless YouTube channel in the
+niche: [NICHE]. Frequency: [2 to 3 videos per week].
+
+For every video include the upload day and week number, a working title tuned for CTR
+or search depending on its role, the format (list, story, explainer, comparison, or
+case study), the main keyword targeted, and that video's strategic purpose in the
+month.
+
+Structure it with intention. The first 4 videos establish what the channel is and
+build trust, these are foundations, not viral swings. From week 2, alternate SEO
+anchored videos targeting stable search with higher risk entertainment first videos
+that can go viral. At least 1 video a week must target a keyword with steady monthly
+search, not trend appeal.
+
+Close with a note naming the single video with the highest breakout ceiling, why it
+has that potential, and what would need to go right for it to overperform.
+```
+
+#### Промпт 8 — Channel Identity
+Позициониране, тон и творческа посока на нов канал.
+
+```text
+Define the complete brand identity for a new faceless YouTube channel in the niche:
+[NICHE]. This is the creative brief every production decision will reference.
+
+Positioning: one sentence on who the channel is for, what it reliably delivers, and
+what makes it meaningfully different from the channels already leading this niche.
+Make it read like a sharp brief, not a mission statement.
+
+Tone of voice: 3 precise adjectives. Then name one tone the channel must avoid and
+why it would repel this audience.
+
+Target viewer: describe the core viewer in detail. Age range, how they find and watch
+YouTube, what else they watch, what they are not getting there, and what would make
+them subscribe after one video.
+
+Recurring series: propose one series that could run 50+ episodes without wearing
+thin. Give the premise in 2 sentences, the episode title formula, and why it
+compounds subscriber loyalty over time.
+```
+
+#### Слайдове 11–13
+Не са изтеглени — допиши ги ръчно.
+
+### Препоръчителен ред на използване
+
+1 Niche Score → 2 Competitor DNA → 8 Channel Identity → 7 30 Day Planner →
+за всяко видео: 3 Title → 6 Thumbnail → 4 Hook → 5 Script.
