@@ -25,7 +25,7 @@ New edits every week.
 
 All gameplay footage belongs to its original creators and is credited in every video. Creators: if you want something changed or taken down, contact us and we will do it.
 
-Business: [твоят имейл за канала]
+Business: smpcinema441@gmail.com
 ```
 
 ## Ключови думи (Настройки → Канал → Ключови думи)
